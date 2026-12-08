@@ -31,11 +31,15 @@ export async function generateDynamicKhqr(params: {
   amountUsd: number;
   orderCode: string;
 }): Promise<GeneratedKhqr | null> {
-  const accountId = process.env.BAKONG_ACCOUNT_ID || "wing_khqr@wing";
-  const accountInfoUsd = process.env.BAKONG_ACCOUNT_INFO_USD || "105672578";
-  const acquiringBank = process.env.BAKONG_ACQUIRING_BANK || "Wing Bank";
-  const merchantName = process.env.BAKONG_MERCHANT_NAME || "PHEARUM SOLL";
+  const accountId = process.env.BAKONG_ACCOUNT_ID;
+  const accountInfoUsd = process.env.BAKONG_ACCOUNT_INFO_USD || "";
+  const acquiringBank = process.env.BAKONG_ACQUIRING_BANK || "";
+  const merchantName = process.env.BAKONG_MERCHANT_NAME || "RM_Store";
   const merchantCity = process.env.BAKONG_MERCHANT_CITY || "Phnom Penh";
+
+  if (!accountId) {
+    return null;
+  }
 
   const expiresAt = Date.now() + 30 * 60 * 1000; // 30 minutes
 
