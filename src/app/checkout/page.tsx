@@ -53,6 +53,105 @@ export default function CheckoutPage() {
   const [verifyMessage, setVerifyMessage] = useState<string | null>(null);
   const [unlockedItems, setUnlockedItems] = useState<UnlockedItem[]>([]);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [savedQr, setSavedQr] = useState(false);
+
+  async function handleSaveKhqr() {
+    if (!createdOrder) return;
+    const qrSrc = createdOrder.qrImageDataUrl || "/wing-khqr.jpg";
+    const fileName = `RM_Store-KHQR-${createdOrder.orderCode}.png`;
+
+    try {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      await new Promise<void>((resolve, reject) => {
+        img.onload = () => resolve();
+        img.onerror = () => reject(new Error("Failed to load QR image"));
+        img.src = qrSrc;
+      });
+
+      const canvas = document.createElement("canvas");
+      const w = 640;
+      const h = 840;
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Canvas unavailable");
+
+      // White card background
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+
+      // Red KHQR header bar
+      ctx.fillStyle = "#E1232E";
+      ctx.fillRect(0, 0, w, 96);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 40px system-ui, -apple-system, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("KHQR", w / 2, 62);
+
+      // Merchant & Amount info
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 26px system-ui, -apple-system, sans-serif";
+      ctx.fillText("PHEARUM SOLL", 44, 152);
+      ctx.fillStyle = "#64748b";
+      ctx.font = "500 20px system-ui, -apple-system, sans-serif";
+      ctx.fillText(`Wing Bank • ${createdOrder.orderCode}`, 44, 186);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 36px system-ui, -apple-system, sans-serif";
+      ctx.fillText(formatUsd(createdOrder.totalUsd), w - 44, 154);
+      ctx.fillStyle = "#64748b";
+      ctx.font = "500 20px system-ui, -apple-system, sans-serif";
+      ctx.fillText(formatKhr(createdOrder.totalKhr, true), w - 44, 186);
+
+      // Dashed divider
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([8, 8]);
+      ctx.beginPath();
+      ctx.moveTo(40, 218);
+      ctx.lineTo(w - 40, 218);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Draw crisp QR image centered with generous white margin
+      const qrSize = 480;
+      const qrX = (w - qrSize) / 2;
+      const qrY = 250;
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(img, qrX, qrY, qrSize, qrSize);
+
+      // Footer instruction
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#475569";
+      ctx.font = "600 20px system-ui, -apple-system, sans-serif";
+      ctx.fillText("Scan with Bakong • ABA • Wing • ACLEDA", w / 2, 775);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "500 16px system-ui, -apple-system, sans-serif";
+      ctx.fillText("RM_Store — Instant Digital Delivery", w / 2, 808);
+
+      const dataUrl = canvas.toDataURL("image/png");
+      const link = document.createElement("a");
+      link.href = dataUrl;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch {
+      // Fallback: download raw QR image directly
+      const link = document.createElement("a");
+      link.href = qrSrc;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    setSavedQr(true);
+    setTimeout(() => setSavedQr(false), 2500);
+  }
 
   useEffect(() => {
     if (session?.user) {
@@ -266,21 +365,43 @@ export default function CheckoutPage() {
                 កំពុងរង់ចាំការស្កេន... បង់រួចនឹងបើកឱ្យទាញយកស្វ័យប្រវត្តិ!
               </div>
 
-              <Button
-                type="button"
-                variant="outline"
-                size="lg"
-                disabled={checkingBakong}
-                onClick={() => checkBakongPayment(createdOrder.orderCode)}
-                className="w-full"
-              >
-                <RefreshCw
-                  className={`h-4 w-4 ${checkingBakong ? "animate-spin" : ""}`}
-                />
-                {checkingBakong
-                  ? "កំពុងពិនិត្យ..."
-                  : "ខ្ញុំបានបង់រួចហើយ — ពិនិត្យឥឡូវនេះ"}
-              </Button>
+              <div className="flex flex-col gap-2.5">
+                <Button
+                  type="button"
+                  variant="primary"
+                  size="lg"
+                  onClick={handleSaveKhqr}
+                  className="w-full"
+                >
+                  {savedQr ? (
+                    <>
+                      <Check className="h-4 w-4" />
+                      បានរក្សាទុករូប KHQR រួចរាល់!
+                    </>
+                  ) : (
+                    <>
+                      <Download className="h-4 w-4" />
+                      រក្សាទុករូប KHQR (Save QR)
+                    </>
+                  )}
+                </Button>
+
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="lg"
+                  disabled={checkingBakong}
+                  onClick={() => checkBakongPayment(createdOrder.orderCode)}
+                  className="w-full"
+                >
+                  <RefreshCw
+                    className={`h-4 w-4 ${checkingBakong ? "animate-spin" : ""}`}
+                  />
+                  {checkingBakong
+                    ? "កំពុងពិនិត្យ..."
+                    : "ខ្ញុំបានបង់រួចហើយ — ពិនិត្យឥឡូវនេះ"}
+                </Button>
+              </div>
               {verifyMessage && (
                 <p className="text-xs text-muted-foreground">{verifyMessage}</p>
               )}
