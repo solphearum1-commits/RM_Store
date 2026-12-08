@@ -53,19 +53,32 @@ export async function GET(
 
     // Guard against path traversal
     const safeStoredName = path.basename(orderItem.product.deliveryFilePath);
-    const fullPath = path.join(
-      process.cwd(),
-      "storage",
-      "deliverables",
-      safeStoredName
-    );
 
-    const fileBuffer = await readFile(fullPath);
+    let fileBuffer: Buffer | null = null;
+
+    // 1. Try Neon PostgreSQL cloud storage first (works 100% on Vercel Serverless)
+    const dbFile = await prisma.deliverableFile.findUnique({
+      where: { fileKey: safeStoredName },
+      select: { data: true },
+    });
+    if (dbFile?.data) {
+      fileBuffer = Buffer.from(dbFile.data);
+    } else {
+      // 2. Fallback to local disk storage (for local dev)
+      const fullPath = path.join(
+        process.cwd(),
+        "storage",
+        "deliverables",
+        safeStoredName
+      );
+      fileBuffer = await readFile(fullPath);
+    }
+
     const downloadName =
       orderItem.product.deliveryFileName || `${orderCode}-download.zip`;
     const asciiFallback = downloadName.replace(/[^\x20-\x7E]/g, "_");
 
-    return new NextResponse(fileBuffer, {
+    return new NextResponse(new Uint8Array(fileBuffer), {
       status: 200,
       headers: {
         "Content-Type": "application/zip",

@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server";
-import { writeFile, mkdir } from "fs/promises";
-import path from "path";
 import { requireAdmin } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
 
-const MAX_ZIP_BYTES = 200 * 1024 * 1024; // 200MB
+const MAX_ZIP_BYTES = 25 * 1024 * 1024; // 25MB cloud DB limit
 
 export async function POST(req: Request) {
   const admin = await requireAdmin();
@@ -55,19 +54,26 @@ export async function POST(req: Request) {
       .toString(36)
       .slice(2, 8)}.zip`;
 
-    const storageDir = path.join(process.cwd(), "storage", "deliverables");
-    await mkdir(storageDir, { recursive: true });
-
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
-    await writeFile(path.join(storageDir, storedFileName), buffer);
+    const finalDisplayName = cleanDisplayName.endsWith(".zip")
+      ? cleanDisplayName
+      : `${cleanDisplayName}.zip`;
+
+    // Save persistently in Neon PostgreSQL so it works on Vercel Serverless
+    await prisma.deliverableFile.create({
+      data: {
+        fileKey: storedFileName,
+        fileName: finalDisplayName,
+        data: new Uint8Array(buffer),
+        sizeBytes: buffer.length,
+      },
+    });
 
     return NextResponse.json(
       {
         deliveryFilePath: storedFileName,
-        deliveryFileName: cleanDisplayName.endsWith(".zip")
-          ? cleanDisplayName
-          : `${cleanDisplayName}.zip`,
+        deliveryFileName: finalDisplayName,
         sizeBytes: buffer.length,
       },
       { status: 201 }

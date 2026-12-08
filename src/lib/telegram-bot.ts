@@ -70,15 +70,24 @@ async function sendZipDocument(
 
   try {
     const safeName = path.basename(storedFileName);
-    const fullPath = path.join(process.cwd(), "storage", "deliverables", safeName);
-    const buffer = await readFile(fullPath);
+    let buffer: Buffer;
+    const dbFile = await prisma.deliverableFile.findUnique({
+      where: { fileKey: safeName },
+      select: { data: true },
+    });
+    if (dbFile?.data) {
+      buffer = Buffer.from(dbFile.data);
+    } else {
+      const fullPath = path.join(process.cwd(), "storage", "deliverables", safeName);
+      buffer = await readFile(fullPath);
+    }
 
     const formData = new FormData();
     formData.append("chat_id", String(chatId));
     formData.append("caption", caption);
     formData.append(
       "document",
-      new Blob([buffer], { type: "application/zip" }),
+      new Blob([new Uint8Array(buffer)], { type: "application/zip" }),
       displayName || "download.zip"
     );
 
