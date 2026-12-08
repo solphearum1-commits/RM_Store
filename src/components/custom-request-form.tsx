@@ -114,7 +114,7 @@ export function CustomRequestForm() {
               <label className="text-xs font-semibold">{t.customName}</label>
               <FieldInput
                 required
-                placeholder={lang === "km" ? "ឧ. សុខា វិបុល" : "e.g. Sokha Vibol"}
+                placeholder=""
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
               />
@@ -123,7 +123,7 @@ export function CustomRequestForm() {
               <label className="text-xs font-semibold">{t.customTelegram}</label>
               <FieldInput
                 required
-                placeholder="@username / 012345678"
+                placeholder=""
                 value={telegramContact}
                 onChange={(e) => setTelegramContact(e.target.value)}
               />
@@ -149,7 +149,7 @@ export function CustomRequestForm() {
               <label className="text-xs font-semibold">{t.customBudget}</label>
               <FieldInput
                 required
-                placeholder="$50 - $150"
+                placeholder=""
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
               />

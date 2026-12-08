@@ -240,7 +240,7 @@ export function QuickBuyModal({
                 type="email"
                 required
                 autoFocus
-                placeholder="yourname@gmail.com"
+                placeholder=""
                 value={gmail}
                 onChange={(e) => {
                   setGmail(e.target.value);

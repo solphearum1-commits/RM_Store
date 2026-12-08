@@ -520,7 +520,7 @@ export default function CheckoutPage() {
             <FieldInput
               type="email"
               required
-              placeholder="yourname@gmail.com"
+              placeholder=""
               value={customerGmail}
               onChange={(e) => setCustomerGmail(e.target.value)}
             />
@@ -537,7 +537,7 @@ export default function CheckoutPage() {
               ឈ្មោះ (ស្រេចចិត្ត)
             </label>
             <FieldInput
-              placeholder="ឧ. សុខា"
+              placeholder=""
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
             />
@@ -547,7 +547,7 @@ export default function CheckoutPage() {
               Telegram ជំនួយ (ស្រេចចិត្ត)
             </label>
             <FieldInput
-              placeholder="@username ឬ លេខទូរស័ព្ទ"
+              placeholder=""
               value={customerTelegram}
               onChange={(e) => setCustomerTelegram(e.target.value)}
             />
