@@ -8,7 +8,6 @@ import {
   ShoppingBag,
   Sun,
   Moon,
-  Sparkles,
   LayoutDashboard,
   ShieldCheck,
   LogOut,
@@ -18,6 +17,7 @@ import {
   SearchCheck,
   Globe,
 } from "lucide-react";
+import { RmLogo } from "@/components/rm-logo";
 import { useCart } from "@/context/cart-context";
 import { useLang } from "@/context/lang-context";
 import { Button } from "@/components/ui/button";
@@ -36,16 +36,16 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border/60 bg-background/80 backdrop-blur-xl">
-      <div className="container flex h-16 items-center justify-between gap-3">
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-500 text-white shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
-            <Sparkles className="h-5 w-5" />
+      <div className="container flex h-16 items-center justify-between gap-2 sm:gap-3">
+        <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group shrink-0">
+          <div className="rounded-xl shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+            <RmLogo className="h-9 w-9 sm:h-10 sm:w-10" />
           </div>
           <div className="flex flex-col leading-tight">
-            <span className="text-base font-extrabold tracking-tight">
+            <span className="text-base sm:text-lg font-extrabold tracking-tight">
               RM_<span className="text-primary">Store</span>
             </span>
-            <span className="text-[11px] text-muted-foreground">
+            <span className="hidden sm:block text-[11px] text-muted-foreground">
               {t.brandSub}
             </span>
           </div>
@@ -87,7 +87,7 @@ export function Navbar() {
             type="button"
             onClick={toggleLang}
             aria-label="Switch Language"
-            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-border bg-card/80 hover:border-primary/50 text-xs font-bold transition-all shadow-xs"
+            className="inline-flex items-center gap-1 sm:gap-1.5 h-9 px-2 sm:px-3 rounded-xl border border-border bg-card/80 hover:border-primary/50 text-[11px] sm:text-xs font-bold transition-all shadow-xs"
           >
             <Globe className="h-3.5 w-3.5 text-primary" />
             <span className={lang === "km" ? "text-primary" : "text-muted-foreground"}>
