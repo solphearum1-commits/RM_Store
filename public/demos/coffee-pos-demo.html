@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee NUCK POS — Interactive Live Demo | RM_Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Kantumruy Pro', system-ui, sans-serif;
+      background: #120c09;
+      color: #f8f4f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #1c130e;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: #fbbf24; }
+    .badge { font-size: 11px; background: rgba(245,158,11,0.18); color: #fde68a; border: 1px solid rgba(245,158,11,0.4); padding: 3px 10px; border-radius: 999px; }
+    .controls { display: flex; gap: 8px; align-items: center; }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      transition: 0.15s ease;
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.08);
+      color: #f8f4f0;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn-ghost:hover, .btn-ghost.active { background: #f59e0b; color: #1c110a; }
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      gap: 18px;
+      padding: 18px;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    .cats { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: #1d140f;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .card:hover { border-color: #f59e0b; transform: translateY(-2px); background: #261912; }
+    .emoji { font-size: 40px; margin-bottom: 8px; }
+    .drink-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .drink-price { color: #fbbf24; font-weight: 700; font-size: 15px; }
+    .drink-khr { color: #a89587; font-size: 11px; margin-top: 2px; }
+    .cart {
+      background: #1b120d;
+      border: 1px solid rgba(245,158,11,0.22);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      height: fit-content;
+      position: sticky;
+      top: 18px;
+    }
+    .cart h2 { font-size: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .cart-items { display: flex; flex-direction: column; gap: 8px; min-height: 180px; max-height: 320px; overflow-y: auto; margin-bottom: 12px; }
+    .cart-row {
+      background: rgba(255,255,255,0.04);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .cart-meta { font-size: 11px; color: #a89587; }
+    .summary { border-top: 1px dashed rgba(255,255,255,0.14); padding-top: 12px; }
+    .sum-line { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 14px; }
+    .sum-total { font-size: 20px; font-weight: 800; color: #fbbf24; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #1e140f; border: 1px solid rgba(245,158,11,0.35);
+      border-radius: 20px; padding: 20px; width: 100%; max-width: 400px;
+    }
+    .opt-group { margin: 12px 0; }
+    .opt-label { font-size: 12px; color: #d6c7bc; margin-bottom: 6px; font-weight: 600; }
+    .opt-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      background: rgba(255,255,255,0.07); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    }
+    .pill.selected { background: #f59e0b; color: #1c110a; }
+    .kds-box { display: none; grid-column: 1 / -1; }
+    .kds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .kds-card { background: #1d140f; border: 1px solid #f59e0b; border-radius: 16px; padding: 16px; }
+    .receipt {
+      background: #fff; color: #111; font-family: monospace; padding: 16px; border-radius: 12px; font-size: 12px; line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      ☕ <span>Coffee NUCK POS</span>
+      <span class="badge" id="demoBadge">LIVE DEMO</span>
+    </div>
+    <div class="controls">
+      <button class="btn-ghost active" id="tabPos" onclick="switchTab('pos')">POS លក់</button>
+      <button class="btn-ghost" id="tabKds" onclick="switchTab('kds')">Barista KDS (<span id="kdsCount">1</span>)</button>
+      <button class="btn-ghost" onclick="toggleLang()" id="langBtn">EN / ខ្មែរ</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="posMenu">
+      <div class="cats" id="catBar"></div>
+      <div class="grid" id="menuGrid"></div>
+    </section>
+
+    <aside class="cart" id="posCart">
+      <h2>
+        <span id="cartTitle">កន្ត្រកបញ្ជាទិញ</span>
+        <button class="btn-ghost" style="font-size:11px;padding:4px 8px" onclick="clearCart()">សម្អាត</button>
+      </h2>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="summary">
+        <div class="sum-line"><span id="lblRate">អត្រាប្តូរប្រាក់</span><span>$1 = 4,100 ៛</span></div>
+        <div class="sum-line sum-total"><span id="lblTotal">សរុប</span><span id="totalUsd">$0.00</span></div>
+        <div class="sum-line" style="color:#a89587;font-size:13px"><span>គិតជាប្រាក់រៀល</span><span id="totalKhr">0 ៛</span></div>
+        <button class="btn-primary" style="width:100%;margin-top:10px" onclick="openPay()" id="payBtn">
+          💳 គិតលុយ (Bakong KHQR / សាច់ប្រាក់)
+        </button>
+      </div>
+    </aside>
+
+    <section class="kds-box" id="kdsView">
+      <h2 style="margin-bottom:14px;color:#fbbf24">🔥 Barista Kitchen Display (KDS)</h2>
+      <div class="kds-grid" id="kdsGrid"></div>
+    </section>
+  </main>
+
+  <!-- Modifier Modal -->
+  <div class="modal-bg" id="modModal">
+    <div class="modal">
+      <h3 id="modTitle" style="margin-bottom:10px;color:#fbbf24"></h3>
+      <div class="opt-group">
+        <div class="opt-label">ទំហំ (Size)</div>
+        <div class="opt-row" id="optSize"></div>
+      </div>
+      <div class="opt-group">
+        <div class="opt-label">កម្រិតផ្អែម (Sugar)</div>
+        <div class="opt-row" id="optSugar"></div>
+      </div>
+      <div class="opt-group">
+        <div class="opt-label">ទឹកកក (Ice)</div>
+        <div class="opt-row" id="optIce"></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:16px">
+        <button class="btn-ghost" style="flex:1" onclick="closeModal('modModal')">បោះបង់</button>
+        <button class="btn-primary" style="flex:2" onclick="confirmAdd()">+ បន្ថែមចូលកន្ត្រក</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment / Receipt Modal -->
+  <div class="modal-bg" id="payModal">
+    <div class="modal">
+      <h3 style="margin-bottom:10px;color:#fbbf24;text-align:center">💳 Bakong KHQR & 80mm Receipt</h3>
+      <div class="receipt" id="receiptBox"></div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button class="btn-ghost" style="flex:1" onclick="closeModal('payModal')">បិទ</button>
+        <button class="btn-primary" style="flex:2" onclick="completeDemoOrder()">✅ បញ្ជាក់បង់ប្រាក់ & ផ្ញើទៅ KDS</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RATE = 4100;
+    let lang = 'km';
+    let cat = 'All';
+    const menu = [
+      { id: 1, nameKm: 'ឡាតេទឹកកក', nameEn: 'Iced Latte', cat: 'Coffee', price: 2.50, emoji: '☕' },
+      { id: 2, nameKm: 'អាមេរិកាណូទឹកកក', nameEn: 'Iced Americano', cat: 'Coffee', price: 2.00, emoji: '🖤' },
+      { id: 3, nameKm: 'កាពូឈីណូ', nameEn: 'Cappuccino', cat: 'Coffee', price: 2.75, emoji: '🤎' },
+      { id: 4, nameKm: 'ម៉ាត់ឆាទឹកដោះគោ', nameEn: 'Matcha Latte', cat: 'Tea', price: 3.00, emoji: '🍵' },
+      { id: 5, nameKm: 'តែថៃទឹកកក', nameEn: 'Thai Milk Tea', cat: 'Tea', price: 2.25, emoji: '🧡' },
+      { id: 6, nameKm: 'ស្ករត្នោតគុជ', nameEn: 'Brown Sugar Pearl', cat: 'Milk', price: 3.25, emoji: '🧋' },
+      { id: 7, nameKm: 'ស្ត្រប៊ឺរីក្រឡុក', nameEn: 'Strawberry Frappe', cat: 'Frappe', price: 3.25, emoji: '🍓' },
+      { id: 8, nameKm: 'នំក្រូសង់ប៊ឺ', nameEn: 'Butter Croissant', cat: 'Bakery', price: 2.00, emoji: '🥐' },
+    ];
+    let cart = [];
+    let kdsOrders = [
+      { code: '#1041', time: 'Just now', items: ['1x Iced Latte (L, 50% Sugar, Less Ice)', '1x Matcha Latte (M, 75% Sugar)'] }
+    ];
+    let currentDrink = null;
+    let selSize = { label: 'M (+$0.25)', add: 0.25 };
+    let selSugar = '50%';
+    let selIce = 'Normal Ice';
+
+    function renderCats() {
+      const cats = ['All', 'Coffee', 'Tea', 'Milk', 'Frappe', 'Bakery'];
+      document.getElementById('catBar').innerHTML = cats.map(c =>
+        `<button class="btn-ghost ${cat === c ? 'active' : ''}" onclick="cat='${c}';renderCats();renderMenu()">${c}</button>`
+      ).join('');
+    }
+    function renderMenu() {
+      const list = cat === 'All' ? menu : menu.filter(m => m.cat === cat);
+      document.getElementById('menuGrid').innerHTML = list.map(m => `
+        <div class="card" onclick="openMod(${m.id})">
+          <div class="emoji">${m.emoji}</div>
+          <div class="drink-name">${lang === 'km' ? m.nameKm : m.nameEn}</div>
+          <div class="drink-price">$${m.price.toFixed(2)}</div>
+          <div class="drink-khr">≈ ${(m.price * RATE).toLocaleString()} ៛</div>
+        </div>
+      `).join('');
+    }
+    function openMod(id) {
+      currentDrink = menu.find(m => m.id === id);
+      selSize = { label: 'M (+$0.25)', add: 0.25 };
+      selSugar = '50%';
+      selIce = 'Normal Ice';
+      document.getElementById('modTitle').textContent = `${currentDrink.emoji} ${lang === 'km' ? currentDrink.nameKm : currentDrink.nameEn}`;
+      renderOpts();
+      document.getElementById('modModal').classList.add('open');
+    }
+    function renderOpts() {
+      const sizes = [{ label: 'S ($0)', add: 0 }, { label: 'M (+$0.25)', add: 0.25 }, { label: 'L (+$0.50)', add: 0.5 }];
+      document.getElementById('optSize').innerHTML = sizes.map(s =>
+        `<button class="pill ${selSize.label === s.label ? 'selected' : ''}" onclick='selSize=${JSON.stringify(s)};renderOpts()'>${s.label}</button>`
+      ).join('');
+      const sugars = ['0%', '25%', '50%', '75%', '100%'];
+      document.getElementById('optSugar').innerHTML = sugars.map(s =>
+        `<button class="pill ${selSugar === s ? 'selected' : ''}" onclick="selSugar='${s}';renderOpts()">${s}</button>`
+      ).join('');
+      const ices = ['No Ice', 'Less Ice', 'Normal Ice'];
+      document.getElementById('optIce').innerHTML = ices.map(i =>
+        `<button class="pill ${selIce === i ? 'selected' : ''}" onclick="selIce='${i}';renderOpts()">${i}</button>`
+      ).join('');
+    }
+    function confirmAdd() {
+      cart.push({
+        name: lang === 'km' ? currentDrink.nameKm : currentDrink.nameEn,
+        meta: `${selSize.label.split(' ')[0]} • Sugar ${selSugar} • ${selIce}`,
+        price: currentDrink.price + selSize.add
+      });
+      closeModal('modModal');
+      renderCart();
+    }
+    function renderCart() {
+      const el = document.getElementById('cartItems');
+      if (!cart.length) {
+        el.innerHTML = `<div style="text-align:center;color:#78675c;padding:48px 10px;font-size:13px">${lang === 'km' ? 'ចុចលើភេសជ្ជៈដើម្បីបន្ថែមចូលកន្ត្រក ☕' : 'Tap any drink to add to order ☕'}</div>`;
+      } else {
+        el.innerHTML = cart.map((item, idx) => `
+          <div class="cart-row">
+            <div>
+              <div style="font-size:13px;font-weight:700">${item.name}</div>
+              <div class="cart-meta">${item.meta}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="color:#fbbf24;font-weight:700;font-size:13px">$${item.price.toFixed(2)}</span>
+              <button class="btn-ghost" style="padding:3px 7px;font-size:11px" onclick="cart.splice(${idx},1);renderCart()">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      const total = cart.reduce((s, i) => s + i.price, 0);
+      document.getElementById('totalUsd').textContent = `$${total.toFixed(2)}`;
+      document.getElementById('totalKhr').textContent = `${Math.round(total * RATE).toLocaleString()} ៛`;
+    }
+    function clearCart() { cart = []; renderCart(); }
+    function openPay() {
+      if (!cart.length) return alert(lang === 'km' ? 'សូមជ្រើសភេសជ្ជៈជាមុនសិន!' : 'Please add a drink first!');
+      const total = cart.reduce((s, i) => s + i.price, 0);
+      document.getElementById('receiptBox').innerHTML = `
+        <div style="text-align:center;font-weight:bold;font-size:14px">COFFEE NUCK POS</div>
+        <div style="text-align:center;margin-bottom:8px">80mm Thermal Receipt Preview</div>
+        <hr style="border:none;border-top:1px dashed #999;margin:6px 0"/>
+        ${cart.map(i => `<div style="display:flex;justify-content:space-between"><span>1x ${i.name}</span><span>$${i.price.toFixed(2)}</span></div><div style="font-size:10px;color:#555;margin-bottom:4px">  ${i.meta}</div>`).join('')}
+        <hr style="border:none;border-top:1px dashed #999;margin:6px 0"/>
+        <div style="display:flex;justify-content:space-between;font-weight:bold;font-size:14px"><span>TOTAL USD</span><span>$${total.toFixed(2)}</span></div>
+        <div style="display:flex;justify-content:space-between;font-weight:bold"><span>TOTAL KHR</span><span>${Math.round(total * RATE).toLocaleString()} ៛</span></div>
+        <div style="text-align:center;margin-top:10px;padding:6px;background:#fef2f2;color:#b91c1c;border-radius:6px;font-weight:bold">Bakong KHQR Auto-Verify Ready ✓</div>
+      `;
+      document.getElementById('payModal').classList.add('open');
+    }
+    function completeDemoOrder() {
+      const code = '#' + (1041 + kdsOrders.length);
+      kdsOrders.unshift({ code, time: 'Just now', items: cart.map(i => `1x ${i.name} (${i.meta})`) });
+      cart = [];
+      renderCart();
+      renderKds();
+      closeModal('payModal');
+      switchTab('kds');
+    }
+    function renderKds() {
+      document.getElementById('kdsCount').textContent = kdsOrders.length;
+      document.getElementById('kdsGrid').innerHTML = kdsOrders.map((o, idx) => `
+        <div class="kds-card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+            <strong style="color:#fbbf24;font-size:17px">${o.code}</strong>
+            <span class="badge">${o.time}</span>
+          </div>
+          <ul style="padding-left:18px;font-size:13px;line-height:1.7;margin-bottom:12px">
+            ${o.items.map(it => `<li>${it}</li>`).join('')}
+          </ul>
+          <button class="btn-primary" style="width:100%" onclick="kdsOrders.splice(${idx},1);renderKds()">✅ Mark as Done</button>
+        </div>
+      `).join('') || '<p style="color:#a89587">គ្មាន Order រង់ចាំទេ ☕</p>';
+    }
+    function switchTab(t) {
+      document.getElementById('tabPos').classList.toggle('active', t === 'pos');
+      document.getElementById('tabKds').classList.toggle('active', t === 'kds');
+      document.getElementById('posMenu').style.display = t === 'pos' ? 'block' : 'none';
+      document.getElementById('posCart').style.display = t === 'pos' ? 'flex' : 'none';
+      document.getElementById('kdsView').style.display = t === 'kds' ? 'block' : 'none';
+    }
+    function toggleLang() {
+      lang = lang === 'km' ? 'en' : 'km';
+      document.getElementById('cartTitle').textContent = lang === 'km' ? 'កន្ត្រកបញ្ជាទិញ' : 'Current Order';
+      document.getElementById('lblTotal').textContent = lang === 'km' ? 'សរុប' : 'Total';
+      renderMenu();
+      renderCart();
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    renderCats(); renderMenu(); renderCart(); renderKds();
+  </script>
+</body>
+</html>

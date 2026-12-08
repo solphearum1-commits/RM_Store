@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140d0a"/>
+      <stop offset="50%" stop-color="#24150e"/>
+      <stop offset="100%" stop-color="#0f0a08"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="25%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="85%" cy="80%" r="50%">
+      <stop offset="0%" stop-color="#d97706" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2a1c15" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#1b120d" stop-opacity="0.98"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#glow1)"/>
+  <rect width="800" height="500" fill="url(#glow2)"/>
+
+  <!-- Subtle Grid -->
+  <g stroke="#ffffff" stroke-opacity="0.035" stroke-width="1">
+    <path d="M0 80 H800 M0 160 H800 M0 240 H800 M0 320 H800 M0 400 H800"/>
+    <path d="M100 0 V500 M200 0 V500 M300 0 V500 M400 0 V500 M500 0 V500 M600 0 V500 M700 0 V500"/>
+  </g>
+
+  <!-- Left Content Area -->
+  <g transform="translate(46, 56)">
+    <!-- Badge -->
+    <rect x="0" y="0" width="218" height="32" rx="16" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" stroke-opacity="0.45"/>
+    <circle cx="18" cy="16" r="5" fill="#fbbf24"/>
+    <text x="32" y="21" fill="#fde68a" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5">FULL-STACK COFFEE POS</text>
+
+    <!-- Title -->
+    <text x="0" y="84" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="900">Coffee NUCK</text>
+    <text x="0" y="130" fill="url(#gold)" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="900">POS System</text>
+
+    <!-- Subtitle -->
+    <text x="0" y="168" fill="#d6c7bc" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="500">React + TypeScript + Node.js + MySQL</text>
+    <text x="0" y="192" fill="#a89587" font-family="system-ui, -apple-system, sans-serif" font-size="14">Khmer / English • Bakong KHQR • Barista KDS</text>
+
+    <!-- Feature Pills -->
+    <g transform="translate(0, 224)">
+      <rect x="0" y="0" width="142" height="34" rx="10" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="16" y="22" fill="#fef3c7" font-family="system-ui, sans-serif" font-size="13" font-weight="600">☕ Size / Sugar / Ice</text>
+
+      <rect x="152" y="0" width="136" height="34" rx="10" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="168" y="22" fill="#fef3c7" font-family="system-ui, sans-serif" font-size="13" font-weight="600">💳 Bakong KHQR</text>
+
+      <rect x="0" y="44" width="130" height="34" rx="10" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="16" y="66" fill="#fef3c7" font-family="system-ui, sans-serif" font-size="13" font-weight="600">🧾 80mm Receipt</text>
+
+      <rect x="140" y="44" width="148" height="34" rx="10" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="156" y="66" fill="#fef3c7" font-family="system-ui, sans-serif" font-size="13" font-weight="600">📦 Auto Stock KDS</text>
+    </g>
+
+    <!-- Bottom Tech Strip -->
+    <g transform="translate(0, 342)">
+      <rect x="0" y="0" width="288" height="44" rx="12" fill="url(#gold)"/>
+      <text x="144" y="27" text-anchor="middle" fill="#1c110a" font-family="system-ui, sans-serif" font-size="15" font-weight="800">100% Source Code + Live Demo</text>
+    </g>
+  </g>
+
+  <!-- Right POS UI Mockup Card -->
+  <g transform="translate(384, 48)" filter="url(#shadow)">
+    <rect x="0" y="0" width="372" height="404" rx="22" fill="url(#cardBg)" stroke="#f59e0b" stroke-opacity="0.32" stroke-width="1.5"/>
+
+    <!-- Top Bar -->
+    <rect x="0" y="0" width="372" height="46" rx="22" fill="#170f0b"/>
+    <rect x="0" y="24" width="372" height="22" fill="#170f0b"/>
+    <circle cx="24" cy="23" r="5" fill="#ef4444"/>
+    <circle cx="42" cy="23" r="5" fill="#f59e0b"/>
+    <circle cx="60" cy="23" r="5" fill="#22c55e"/>
+    <text x="186" y="28" text-anchor="middle" fill="#fde68a" font-family="system-ui, sans-serif" font-size="12" font-weight="700">POS • KDS • ADMIN</text>
+    <rect x="308" y="13" width="48" height="20" rx="10" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b" stroke-opacity="0.4"/>
+    <text x="332" y="27" text-anchor="middle" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="10" font-weight="700">ខ្មែរ/EN</text>
+
+    <!-- Drink Cards Grid -->
+    <g transform="translate(18, 62)">
+      <!-- Drink 1 -->
+      <rect x="0" y="0" width="106" height="96" rx="14" fill="#2f2018" stroke="#f59e0b" stroke-opacity="0.65" stroke-width="1.5"/>
+      <text x="53" y="38" text-anchor="middle" font-size="28">☕</text>
+      <text x="53" y="64" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Iced Latte</text>
+      <text x="53" y="82" text-anchor="middle" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="12" font-weight="800">$2.75</text>
+
+      <!-- Drink 2 -->
+      <rect x="115" y="0" width="106" height="96" rx="14" fill="#241812" stroke="#ffffff" stroke-opacity="0.1"/>
+      <text x="168" y="38" text-anchor="middle" font-size="28">🍵</text>
+      <text x="168" y="64" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Matcha Milk</text>
+      <text x="168" y="82" text-anchor="middle" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="12" font-weight="800">$3.00</text>
+
+      <!-- Drink 3 -->
+      <rect x="230" y="0" width="106" height="96" rx="14" fill="#241812" stroke="#ffffff" stroke-opacity="0.1"/>
+      <text x="283" y="38" text-anchor="middle" font-size="28">🧋</text>
+      <text x="283" y="64" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Brown Sugar</text>
+      <text x="283" y="82" text-anchor="middle" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="12" font-weight="800">$3.25</text>
+    </g>
+
+    <!-- Modifiers Bar -->
+    <g transform="translate(18, 172)">
+      <rect x="0" y="0" width="336" height="58" rx="12" fill="#170f0b" stroke="#ffffff" stroke-opacity="0.08"/>
+      <text x="14" y="21" fill="#a89587" font-family="system-ui, sans-serif" font-size="10" font-weight="700">MODIFIERS</text>
+      <rect x="14" y="29" width="54" height="20" rx="6" fill="#f59e0b"/>
+      <text x="41" y="43" text-anchor="middle" fill="#1c110a" font-family="system-ui, sans-serif" font-size="10" font-weight="800">Size L</text>
+      <rect x="76" y="29" width="72" height="20" rx="6" fill="#2f2018" stroke="#f59e0b" stroke-opacity="0.4"/>
+      <text x="112" y="43" text-anchor="middle" fill="#fde68a" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Sugar 50%</text>
+      <rect x="156" y="29" width="66" height="20" rx="6" fill="#2f2018" stroke="#f59e0b" stroke-opacity="0.4"/>
+      <text x="189" y="43" text-anchor="middle" fill="#fde68a" font-family="system-ui, sans-serif" font-size="10" font-weight="700">Less Ice</text>
+      <rect x="230" y="29" width="92" height="20" rx="6" fill="#2f2018" stroke="#f59e0b" stroke-opacity="0.4"/>
+      <text x="276" y="43" text-anchor="middle" fill="#fde68a" font-family="system-ui, sans-serif" font-size="10" font-weight="700">+ Pearl $0.50</text>
+    </g>
+
+    <!-- Order Summary + KHQR Box -->
+    <g transform="translate(18, 244)">
+      <rect x="0" y="0" width="218" height="140" rx="14" fill="#170f0b" stroke="#ffffff" stroke-opacity="0.08"/>
+      <text x="14" y="24" fill="#a89587" font-family="system-ui, sans-serif" font-size="11" font-weight="700">CURRENT ORDER #1042</text>
+      <text x="14" y="48" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12">1x Iced Latte (L)</text>
+      <text x="204" y="48" text-anchor="end" fill="#fde68a" font-family="system-ui, sans-serif" font-size="12" font-weight="700">$3.25</text>
+      <text x="14" y="68" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12">1x Matcha Milk (M)</text>
+      <text x="204" y="68" text-anchor="end" fill="#fde68a" font-family="system-ui, sans-serif" font-size="12" font-weight="700">$3.00</text>
+      <line x1="14" y1="82" x2="204" y2="82" stroke="#ffffff" stroke-opacity="0.1"/>
+      <text x="14" y="104" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="16" font-weight="900">TOTAL $6.25</text>
+      <text x="14" y="124" fill="#9ca3af" font-family="system-ui, sans-serif" font-size="11">≈ 25,625 KHR (4,100 ៛)</text>
+
+      <!-- Mini KHQR Badge -->
+      <rect x="228" y="0" width="108" height="140" rx="14" fill="#ffffff"/>
+      <rect x="228" y="0" width="108" height="28" rx="14" fill="#dc2626"/>
+      <rect x="228" y="14" width="108" height="14" fill="#dc2626"/>
+      <text x="282" y="19" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="900">KHQR</text>
+      <!-- Stylized QR Blocks -->
+      <g transform="translate(246, 38)" fill="#111827">
+        <rect x="0" y="0" width="22" height="22" rx="3"/>
+        <rect x="4" y="4" width="14" height="14" rx="1" fill="#ffffff"/>
+        <rect x="7" y="7" width="8" height="8"/>
+        <rect x="50" y="0" width="22" height="22" rx="3"/>
+        <rect x="54" y="4" width="14" height="14" rx="1" fill="#ffffff"/>
+        <rect x="57" y="7" width="8" height="8"/>
+        <rect x="0" y="50" width="22" height="22" rx="3"/>
+        <rect x="4" y="54" width="14" height="14" rx="1" fill="#ffffff"/>
+        <rect x="7" y="57" width="8" height="8"/>
+        <rect x="28" y="6" width="8" height="8"/>
+        <rect x="28" y="20" width="16" height="8"/>
+        <rect x="6" y="28" width="14" height="14"/>
+        <rect x="28" y="34" width="14" height="14"/>
+        <rect x="48" y="28" width="10" height="16"/>
+        <rect x="62" y="32" width="10" height="10"/>
+        <rect x="30" y="54" width="14" height="16"/>
+        <rect x="50" y="52" width="22" height="8"/>
+        <rect x="56" y="64" width="16" height="8"/>
+      </g>
+      <text x="282" y="129" text-anchor="middle" fill="#16a34a" font-family="system-ui, sans-serif" font-size="10" font-weight="800">AUTO VERIFY ✓</text>
+    </g>
+  </g>
+</svg>
