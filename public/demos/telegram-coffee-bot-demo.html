@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Telegram Bot Demo — ហាងកាហ្វេ សុខសាន្ត | RM_Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Kantumruy Pro', system-ui, sans-serif;
+      background: radial-gradient(circle at top, #132944, #09131f 70%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .phone {
+      width: 100%;
+      max-width: 430px;
+      background: #0e1621;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      height: 680px;
+      max-height: 92vh;
+    }
+    .topbar {
+      background: #17212b;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .bot-info { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .bot-name { font-weight: 700; font-size: 15px; }
+    .bot-sub { font-size: 12px; color: #38bdf8; }
+    .demo-tag {
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16); color: #bae6fd; border: 1px solid rgba(56,189,248,0.4);
+    }
+    .chat {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg-user {
+      align-self: flex-end;
+      background: #2b5278;
+      padding: 9px 14px;
+      border-radius: 14px 14px 4px 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .msg-bot-wrap { display: flex; flex-direction: column; gap: 6px; max-width: 95%; }
+    .msg-bot {
+      background: #182533;
+      padding: 14px 15px;
+      border-radius: 14px 14px 14px 4px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      border: 1px solid rgba(255,255,255,0.05);
+      white-space: pre-line;
+    }
+    .msg-bot a { color: #38bdf8; text-decoration: underline; }
+    .kb { display: flex; flex-direction: column; gap: 6px; }
+    .kb-row { display: flex; gap: 6px; }
+    .kb button {
+      flex: 1;
+      font-family: inherit;
+      background: rgba(34, 158, 217, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .kb button:hover { background: #229ed9; color: #fff; }
+    .bottom {
+      background: #17212b;
+      padding: 12px 14px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      gap: 8px;
+    }
+    .start-btn {
+      flex: 1;
+      font-family: inherit;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="topbar">
+      <div class="bot-info">
+        <div class="avatar">☕</div>
+        <div>
+          <div class="bot-name">ហាងកាហ្វេ សុខសាន្ត Bot</div>
+          <div class="bot-sub">bot • Python v21+ Async</div>
+        </div>
+      </div>
+      <span class="demo-tag">LIVE DEMO</span>
+    </div>
+
+    <div class="chat" id="chat"></div>
+
+    <div class="bottom">
+      <button class="start-btn" onclick="sendStart()">▶ ចុច /start សាកល្បង Bot</button>
+    </div>
+  </div>
+
+  <script>
+    const TEXTS = {
+      welcome: `☕ <b>សូមស្វាគមន៍មកកាន់ ហាងកាហ្វេ សុខសាន្ត!</b>\n\nរីករាយដែលបានបម្រើលោកអ្នក! សូមជ្រើសរើសប៊ូតុងខាងក្រោម ដើម្បីមើលម៉ឺនុយភេសជ្ជៈ ទីតាំងហាង ឬទាក់ទងមកកាន់ក្រុមការងារផ្ទាល់៖`,
+      menu: `📋 <b>ម៉ឺនុយភេសជ្ជៈ និងនំប្រចាំហាង</b>\n\n<b>☕ កាហ្វេ (Coffee)</b>\n• កាហ្វេទឹកដោះគោទឹកកក (Iced Latte) — $2.00\n• កាហ្វេខ្មៅទឹកកក (Iced Americano) — $1.75\n• កាពូឈីណូ (Cappuccino) — $2.25\n• ម៉ូកា (Mocha) — $2.50\n\n<b>🍵 តែ និងភេសជ្ជៈផ្សេងៗ</b>\n• តែបៃតងទឹកដោះគោ (Matcha Latte) — $2.50\n• តែក្រហមទឹកដោះគោ (Thai Milk Tea) — $1.75\n• សូកូឡាទឹកកក (Iced Chocolate) — $2.25\n\n<b>🥐 នំ (Bakery)</b>\n• នំក្រូសង់ (Croissant) — $1.50\n• នំខេកសូកូឡា (Chocolate Cake) — $2.50\n\n<i>✨ បញ្ចុះតម្លៃ 10% សម្រាប់ការកុម្ម៉ង់ចាប់ពី 3 កែវឡើងទៅ!</i>`,
+      location: `📍 <b>ទីតាំងហាង និងម៉ោងបើកដំណើរការ</b>\n\n🏠 <b>អាសយដ្ឋាន៖</b> ផ្ទះលេខ 123 ផ្លូវលេខ 271 សង្កាត់បឹងទំពុន ខណ្ឌមានជ័យ រាជធានីភ្នំពេញ\n🕒 <b>ម៉ោងបើក៖</b> រៀងរាល់ថ្ងៃ ចាប់ពីម៉ោង 6:30 ព្រឹក ដល់ 8:00 យប់\n🚗 <b>ចំណត៖</b> មានកន្លែងចតម៉ូតូ និងរថយន្តធំទូលាយ\n\n🗺️ <a href="https://maps.google.com/?q=11.5564,104.9282" target="_blank">ចុចទីនេះដើម្បីបើក Google Maps</a>`,
+      contact: `📞 <b>ទាក់ទងមកកាន់ហាងផ្ទាល់</b>\n\nបើលោកអ្នកចង់កុម្ម៉ង់ភេសជ្ជៈ ឬសាកសួរព័ត៌មានបន្ថែម សូមទាក់ទងតាមរយៈ៖\n\n📱 <b>ទូរស័ព្ទ៖</b> 012 345 678 / 098 765 432\n💬 <b>Telegram៖</b> @your_shop_username\n📘 <b>Facebook Page៖</b> ហាងកាហ្វេ សុខសាន្ត\n🚚 <b>សេវាដឹកជញ្ជូន៖</b> ដឹកជញ្ជូនឥតគិតថ្លៃក្នុងចម្ងាយ 3 គីឡូម៉ែត្រ`
+    };
+
+    let activeMsgId = null;
+
+    function mainKb() {
+      return `
+        <div class="kb">
+          <div class="kb-row"><button onclick="handleBtn('menu')">☕ ម៉ឺនុយ</button></div>
+          <div class="kb-row">
+            <button onclick="handleBtn('location')">📍 ទីតាំងហាង</button>
+            <button onclick="handleBtn('contact')">📞 ទាក់ទងផ្ទាល់</button>
+          </div>
+        </div>`;
+    }
+    function backKb() {
+      return `<div class="kb"><div class="kb-row"><button onclick="handleBtn('welcome')">🔙 ត្រឡប់ទៅម៉ឺនុយដើម</button></div></div>`;
+    }
+
+    function sendStart() {
+      const chat = document.getElementById('chat');
+      const u = document.createElement('div');
+      u.className = 'msg-user';
+      u.textContent = '/start';
+      chat.appendChild(u);
+
+      activeMsgId = 'bot-' + Date.now();
+      const wrap = document.createElement('div');
+      wrap.className = 'msg-bot-wrap';
+      wrap.id = activeMsgId;
+      wrap.innerHTML = `<div class="msg-bot">${TEXTS.welcome}</div>${mainKb()}`;
+      chat.appendChild(wrap);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function handleBtn(key) {
+      const wrap = document.getElementById(activeMsgId);
+      if (!wrap) return;
+      wrap.innerHTML = `<div class="msg-bot">${TEXTS[key]}</div>${key === 'welcome' ? mainKb() : backKb()}`;
+      const chat = document.getElementById('chat');
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    sendStart();
+  </script>
+</body>
+</html>
