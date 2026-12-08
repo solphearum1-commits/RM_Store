@@ -199,9 +199,14 @@ function TrackOrderContent() {
                     )}
 
                     {item.product.deliveryContent && (
-                      <pre className="whitespace-pre-wrap break-words text-xs font-sans text-foreground">
-                        {item.product.deliveryContent}
-                      </pre>
+                      <div className="rounded-xl bg-card border border-border p-3.5 space-y-2">
+                        <p className="text-xs font-bold text-primary border-b border-border pb-1.5">
+                          📘 មគ្គុទ្ទេសក៍បង្រៀនដំឡើង និងប្រើប្រាស់
+                        </p>
+                        <pre className="whitespace-pre-wrap break-words text-xs sm:text-[13px] font-sans leading-relaxed text-foreground">
+                          {item.product.deliveryContent}
+                        </pre>
+                      </div>
                     )}
                   </div>
                 ) : (

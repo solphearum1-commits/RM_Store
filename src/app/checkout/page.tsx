@@ -289,11 +289,11 @@ export default function CheckoutPage() {
                       </a>
                     )}
                     {item.deliveryContent && (
-                      <div className="rounded-lg bg-card border border-border p-3 space-y-2">
-                        <div className="flex items-center justify-between text-xs">
-                          <span className="font-semibold flex items-center gap-1">
-                            <FileArchive className="h-3.5 w-3.5 text-primary" />
-                            ព័ត៌មានទំនិញ
+                      <div className="rounded-xl bg-card border border-border p-4 space-y-2.5">
+                        <div className="flex items-center justify-between text-xs border-b border-border pb-2">
+                          <span className="font-bold flex items-center gap-1.5 text-primary">
+                            <FileArchive className="h-4 w-4" />
+                            មគ្គុទ្ទេសក៍បង្រៀនដំឡើង និងប្រើប្រាស់
                           </span>
                           <button
                             type="button"
@@ -310,12 +310,12 @@ export default function CheckoutPage() {
                               </>
                             ) : (
                               <>
-                                <Copy className="h-3.5 w-3.5" /> ចម្លង
+                                <Copy className="h-3.5 w-3.5" /> ចម្លងការណែនាំ
                               </>
                             )}
                           </button>
                         </div>
-                        <pre className="whitespace-pre-wrap break-words text-xs font-sans">
+                        <pre className="whitespace-pre-wrap break-words text-xs sm:text-[13px] font-sans leading-relaxed text-foreground">
                           {item.deliveryContent}
                         </pre>
                       </div>
