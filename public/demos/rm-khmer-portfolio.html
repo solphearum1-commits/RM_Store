@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="km" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RM_Khmer — Creative Full-Stack Developer & UI/UX Designer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Kantumruy Pro"', '"Space Grotesk"', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Kantumruy Pro"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#05050a',
+            surface: '#0c0d16',
+            accentCyan: '#22d3ee',
+            accentViolet: '#8b5cf6',
+            accentGold: '#f59e0b',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #f8fafc;
+      --text-base: #0f172a;
+      --card-bg: rgba(255, 255, 255, 0.72);
+      --card-border: rgba(15, 23, 42, 0.08);
+      --spotlight-color: rgba(139, 92, 246, 0.14);
+    }
+    .dark {
+      --bg-base: #05050a;
+      --text-base: #f1f5f9;
+      --card-bg: rgba(13, 15, 26, 0.65);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --spotlight-color: rgba(34, 211, 238, 0.15);
+    }
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-base);
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 60;
+      background: linear-gradient(90deg, #22d3ee, #8b5cf6, #f59e0b);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.6);
+      transition: width 0.08s linear;
+    }
+    #bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
+    .aurora-blob {
+      position: fixed; border-radius: 9999px; filter: blur(130px); z-index: -1;
+      pointer-events: none; opacity: 0.22;
+      animation: auroraFloat 18s ease-in-out infinite alternate;
+    }
+    .dark .aurora-blob { opacity: 0.18; }
+    @keyframes auroraFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, -50px) scale(1.1); }
+      100% { transform: translate(-30px, 35px) scale(0.95); }
+    }
+    .glass-panel {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+    }
+    .spotlight-card {
+      position: relative; background: var(--card-bg);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border); overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+    .spotlight-card::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--spotlight-color), transparent 65%);
+      opacity: 0; transition: opacity 0.35s ease; pointer-events: none; z-index: 0;
+    }
+    .spotlight-card:hover::before { opacity: 1; }
+    .spotlight-card:hover { border-color: rgba(139, 92, 246, 0.38); }
+    .spotlight-card > * { position: relative; z-index: 1; }
+    .shimmer-text {
+      background: linear-gradient(110deg, #22d3ee 0%, #8b5cf6 30%, #f59e0b 55%, #22d3ee 80%, #8b5cf6 100%);
+      background-size: 250% auto; -webkit-background-clip: text; background-clip: text;
+      color: transparent; animation: shimmerFlow 5s linear infinite;
+    }
+    @keyframes shimmerFlow { 0% { background-position: 0% center; } 100% { background-position: 250% center; } }
+    .holo-wrapper { perspective: 1200px; }
+    .holo-card { transform-style: preserve-3d; transition: transform 0.14s ease-out; position: relative; overflow: hidden; }
+    .holo-sheen {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at var(--sheen-x, 50%) var(--sheen-y, 50%), rgba(255, 255, 255, 0.16) 0%, rgba(34, 211, 238, 0.08) 25%, transparent 60%);
+      opacity: 0; transition: opacity 0.3s ease; pointer-events: none; z-index: 10;
+    }
+    .holo-card:hover .holo-sheen { opacity: 1; }
+    .type-cursor { display: inline-block; width: 2.5px; height: 1.15em; background: #22d3ee; margin-left: 4px; vertical-align: middle; animation: cursorBlink 0.9s infinite; }
+    @keyframes cursorBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .marquee-track { display: flex; width: max-content; gap: 0.75rem; animation: marqueeLeft 26s linear infinite; }
+    .marquee-track.reverse { animation: marqueeRight 28s linear infinite; }
+    .marquee-container:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marqueeLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes marqueeRight { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .nav-link.active { color: #22d3ee; background: rgba(34, 211, 238, 0.1); }
+    html:not(.dark) .nav-link.active { color: #6366f1; background: rgba(99, 102, 241, 0.1); }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.65); }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <div id="scroll-progress"></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="aurora-blob w-[28rem] h-[28rem] bg-cyan-500 top-[-120px] left-[-100px]"></div>
+  <div class="aurora-blob w-[32rem] h-[32rem] bg-violet-600 bottom-[5%] right-[-140px]" style="animation-delay: -6s;"></div>
+  <div class="aurora-blob w-[22rem] h-[22rem] bg-amber-500 top-[42%] left-[40%]" style="animation-delay: -11s;"></div>
+
+  <header class="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 pt-4">
+    <nav class="max-w-6xl mx-auto glass-panel rounded-full px-3 sm:px-5 py-2.5 flex items-center justify-between shadow-2xl shadow-black/20">
+      <a href="#home" class="flex items-center gap-2.5 pl-1 group">
+        <span class="w-9 h-9 rounded-full bg-gradient-to-br from-cyan-400 via-violet-500 to-amber-400 p-[2px] shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+          <span class="w-full h-full rounded-full bg-obsidian flex items-center justify-center font-display font-bold text-xs text-white tracking-tighter">RM</span>
+        </span>
+        <span class="font-display font-bold text-base sm:text-lg tracking-tight">RM_<span class="text-cyan-500 dark:text-cyan-400">Khmer</span></span>
+      </a>
+
+      <ul class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <li><a href="#home" class="nav-link active px-3.5 py-1.5 rounded-full transition-colors" data-i18n="nav_home">ទំព័រដើម</a></li>
+        <li><a href="#about" class="nav-link px-3.5 py-1.5 rounded-full hover:text-cyan-500 transition-colors" data-i18n="nav_about">អំពីខ្ញុំ</a></li>
+        <li><a href="#services" class="nav-link px-3.5 py-1.5 rounded-full hover:text-cyan-500 transition-colors" data-i18n="nav_services">សេវាកម្ម</a></li>
+        <li><a href="#projects" class="nav-link px-3.5 py-1.5 rounded-full hover:text-cyan-500 transition-colors" data-i18n="nav_projects">គម្រោង</a></li>
+        <li><a href="#experience" class="nav-link px-3.5 py-1.5 rounded-full hover:text-cyan-500 transition-colors" data-i18n="nav_experience">បទពិសោធន៍</a></li>
+        <li><a href="#contact" class="nav-link px-3.5 py-1.5 rounded-full hover:text-cyan-500 transition-colors" data-i18n="nav_contact">ទំនាក់ទំនង</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <button id="lang-toggle" class="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-slate-200/80 dark:bg-white/10 hover:bg-cyan-500/20 border border-slate-300/60 dark:border-white/10 transition-all" aria-label="Switch Language">
+          <span id="lang-km" class="text-cyan-600 dark:text-cyan-400">KM</span>
+          <span class="opacity-40">/</span>
+          <span id="lang-en" class="opacity-50">EN</span>
+        </button>
+
+        <button id="theme-toggle" class="p-2 rounded-full bg-slate-200/80 dark:bg-white/10 hover:bg-violet-500/20 border border-slate-300/60 dark:border-white/10 transition-all" aria-label="Toggle Theme">
+          <svg class="w-4 h-4 hidden dark:block text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-full bg-slate-200/80 dark:bg-white/10 border border-slate-300/60 dark:border-white/10" aria-label="Open Menu">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden lg:hidden max-w-6xl mx-auto mt-2.5 glass-panel rounded-3xl p-4 shadow-2xl">
+      <ul class="flex flex-col gap-1 text-sm font-medium">
+        <li><a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-2xl hover:bg-cyan-500/10 hover:text-cyan-400 transition-colors" data-i18n="nav_home">ទំព័រដើម</a></li>
+        <li><a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-2xl hover:bg-cyan-500/10 hover:text-cyan-400 transition-colors" data-i18n="nav_about">អំពីខ្ញុំ</a></li>
+        <li><a href="#services" class="mobile-nav-link block px-4 py-2.5 rounded-2xl hover:bg-cyan-500/10 hover:text-cyan-400 transition-colors" data-i18n="nav_services">សេវាកម្ម</a></li>
+        <li><a href="#projects" class="mobile-nav-link block px-4 py-2.5 rounded-2xl hover:bg-cyan-500/10 hover:text-cyan-400 transition-colors" data-i18n="nav_projects">គម្រោង</a></li>
+        <li><a href="#experience" class="mobile-nav-link block px-4 py-2.5 rounded-2xl hover:bg-cyan-500/10 hover:text-cyan-400 transition-colors" data-i18n="nav_experience">បទពិសោធន៍</a></li>
+        <li><a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-2xl hover:bg-cyan-500/10 hover:text-cyan-400 transition-colors" data-i18n="nav_contact">ទំនាក់ទំនង</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <section id="home" class="min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6 reveal visible">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-panel text-xs sm:text-sm font-medium text-emerald-600 dark:text-emerald-400 shadow-lg shadow-emerald-500/5">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-80"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <span data-i18n="hero_badge">ទំនេរសម្រាប់គម្រោងថ្មី • Available for Projects</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.15]">
+            <span data-i18n="hero_greeting">សួស្តី! ខ្ញុំគឺ</span>
+            <span class="block mt-1 shimmer-text text-5xl sm:text-6xl lg:text-7xl font-extrabold">RM_Khmer</span>
+          </h1>
+
+          <div class="text-lg sm:text-2xl font-semibold text-slate-700 dark:text-slate-200 h-9 flex items-center">
+            <span class="font-mono text-cyan-500 mr-2">&gt;</span>
+            <span id="typewriter-text" class="bg-gradient-to-r from-cyan-500 to-violet-500 dark:from-cyan-300 dark:to-violet-400 bg-clip-text text-transparent"></span>
+            <span class="type-cursor"></span>
+          </div>
+
+          <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-xl leading-relaxed" data-i18n="hero_desc">
+            ខ្ញុំបង្កើតគេហទំព័រ កម្មវិធីទូរស័ព្ទ និងប្រព័ន្ធឌីជីថលកម្រិតខ្ពស់ ដែលផ្ដោតលើល្បឿន ភាពស្រស់ស្អាត និងបទពិសោធន៍អ្នកប្រើប្រាស់ដ៏ល្អឥតខ្ចោះ។
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#projects" class="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-cyan-500 via-violet-600 to-indigo-600 hover:shadow-xl hover:shadow-cyan-500/25 hover:-translate-y-0.5 active:scale-95 transition-all">
+              <span data-i18n="hero_cta_work">មើលស្នាដៃរបស់ខ្ញុំ</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl font-semibold glass-panel hover:border-cyan-400/50 hover:-translate-y-0.5 active:scale-95 transition-all">
+              <span data-i18n="hero_cta_contact">ទាក់ទងមកខ្ញុំ</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 holo-wrapper reveal visible">
+          <div id="holo-card" class="holo-card glass-panel rounded-3xl p-6 sm:p-7 shadow-2xl shadow-violet-500/10 border border-white/10">
+            <div class="holo-sheen"></div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500/90"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400/90"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400/90"></span>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400 px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10">rm_khmer.profile.json</span>
+            </div>
+
+            <div class="flex items-center gap-4 mb-5">
+              <div class="relative w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-400 via-violet-500 to-amber-400 p-[2px] shadow-lg shadow-cyan-500/20">
+                <div class="w-full h-full rounded-[14px] bg-obsidian flex items-center justify-center font-display font-extrabold text-xl text-white">RM</div>
+                <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-obsidian"></span>
+              </div>
+              <div>
+                <h2 class="font-display font-bold text-xl">RM_Khmer</h2>
+                <p class="text-xs font-mono text-cyan-500 dark:text-cyan-400">@RM_Khmer • Creative Dev</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1">
+                  <span>🇰🇭</span> <span data-i18n="card_loc">កម្ពុជា (Cambodia)</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-[#070812] text-slate-300 p-4 font-mono text-xs leading-relaxed border border-white/10 shadow-inner">
+              <p class="text-slate-500">// Core Developer Specs</p>
+              <p>{</p>
+              <p class="pl-4"><span class="text-cyan-400">"brand"</span>: <span class="text-amber-300">"RM_Khmer"</span>,</p>
+              <p class="pl-4"><span class="text-cyan-400">"role"</span>: <span class="text-emerald-400">"Full-Stack & UI/UX"</span>,</p>
+              <p class="pl-4"><span class="text-cyan-400">"skills"</span>: [<span class="text-violet-400">"React"</span>, <span class="text-violet-400">"Next.js"</span>, <span class="text-violet-400">"Flutter"</span>],</p>
+              <p class="pl-4"><span class="text-cyan-400">"passion"</span>: <span class="text-rose-400">"Pixel-Perfect Craft"</span>,</p>
+              <p class="pl-4"><span class="text-cyan-400">"openToWork"</span>: <span class="text-emerald-400">true</span></p>
+              <p>}</p>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                99.9% Uptime Craft
+              </span>
+              <span class="text-amber-500 dark:text-amber-400 font-semibold">v2.026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="py-20 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-10 reveal">
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-500">01 // ABOUT & TECH</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2" data-i18n="about_title">អំពី RM_Khmer និងបច្ចេកវិទ្យា</h2>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-5">
+          <div class="md:col-span-8 spotlight-card rounded-3xl p-6 sm:p-8 reveal">
+            <h3 class="font-display font-bold text-xl mb-3 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-violet-500"></span>
+              <span data-i18n="about_bio_title">ចក្ខុវិស័យ និងការងាររបស់ខ្ញុំ</span>
+            </h3>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4 text-sm sm:text-base" data-i18n="about_bio_p1">
+              RM_Khmer គឺជាអ្នកអភិវឌ្ឍន៍កម្មវិធី Full-Stack និងអ្នករចនា UI/UX ដែលមានមូលដ្ឋាននៅប្រទេសកម្ពុជា។ ខ្ញុំរួមបញ្ចូលគ្នារវាងសិល្បៈនៃការរចនាទំនើប និងកូដដែលមានប្រសិទ្ធភាពខ្ពស់ ដើម្បីបង្កើតផលិតផលឌីជីថលដែលលេចធ្លោ។
+            </p>
+            <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm sm:text-base" data-i18n="about_bio_p2">
+              មិនថាជាគេហទំព័រអាជីវកម្ម ប្រព័ន្ធ SaaS ឬកម្មវិធីទូរស័ព្ទទេ ខ្ញុំតែងតែយកចិត្តទុកដាក់លើរាល់ព័ត៌មានលម្អិតតូចៗ (Micro-interactions) ដើម្បីឱ្យអ្នកប្រើប្រាស់ទទួលបានអារម្មណ៍រលូន និងទំនុកចិត្តខ្ពស់។
+            </p>
+          </div>
+
+          <div class="md:col-span-4 spotlight-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between reveal">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="loc_label">ទីតាំង & ម៉ោងផ្ទាល់</span>
+              <span class="relative flex h-3 w-3">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-500"></span>
+              </span>
+            </div>
+            <div class="my-5">
+              <p id="cambodia-time" class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-cyan-500 dark:text-cyan-400">--:--:--</p>
+              <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">ICT (UTC+07:00)</p>
+            </div>
+            <div class="flex items-center gap-2 text-sm font-medium">
+              <span class="text-lg">🇰🇭</span>
+              <span data-i18n="loc_city">សៀមរាប / ភ្នំពេញ, កម្ពុជា</span>
+            </div>
+          </div>
+
+          <div class="md:col-span-3 spotlight-card rounded-3xl p-6 reveal">
+            <p class="font-display text-3xl sm:text-4xl font-extrabold text-cyan-500 dark:text-cyan-400"><span class="counter" data-target="48">0</span>+</p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1" data-i18n="stat_projects">គម្រោងបានបញ្ចប់</p>
+          </div>
+          <div class="md:col-span-3 spotlight-card rounded-3xl p-6 reveal">
+            <p class="font-display text-3xl sm:text-4xl font-extrabold text-violet-500 dark:text-violet-400"><span class="counter" data-target="32">0</span>+</p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1" data-i18n="stat_clients">អតិថិជនពេញចិត្ត</p>
+          </div>
+          <div class="md:col-span-3 spotlight-card rounded-3xl p-6 reveal">
+            <p class="font-display text-3xl sm:text-4xl font-extrabold text-amber-500 dark:text-amber-400"><span class="counter" data-target="5">0</span>+</p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1" data-i18n="stat_years">ឆ្នាំនៃបទពិសោធន៍</p>
+          </div>
+          <div class="md:col-span-3 spotlight-card rounded-3xl p-6 reveal">
+            <p class="font-display text-3xl sm:text-4xl font-extrabold text-emerald-500 dark:text-emerald-400"><span class="counter" data-target="1850">0</span>+</p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1" data-i18n="stat_commits">Code Commits</p>
+          </div>
+
+          <div class="md:col-span-12 spotlight-card rounded-3xl p-6 overflow-hidden marquee-container reveal">
+            <p class="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-4" data-i18n="tech_title">បច្ចេកវិទ្យា និងឧបករណ៍ដែលប្រើប្រាស់</p>
+            <div class="space-y-3 overflow-hidden">
+              <div class="marquee-track">
+                <span class="px-4 py-2 rounded-xl bg-slate-200/70 dark:bg-white/5 border border-slate-300/50 dark:border-white/10 text-xs font-mono font-medium">React.js</span>
+                <span class="px-4 py-2 rounded-xl bg-slate-200/70 dark:bg-white/5 border border-slate-300/50 dark:border-white/10 text-xs font-mono font-medium">Next.js 15</span>
+                <span class="px-4 py-2 rounded-xl bg-slate-200/70 dark:bg-white/5 border border-slate-300/50 dark:border-white/10 text-xs font-mono font-medium">TypeScript</span>
+                <span class="px-4 py-2 rounded-xl bg-slate-200/70 dark:bg-white/5 border border-slate-300/50 dark:border-white/10 text-xs font-mono font-medium">Tailwind CSS</span>
+                <span class="px-4 py-2 rounded-xl bg-slate-200/70 dark:bg-white/5 border border-slate-300/50 dark:border-white/10 text-xs font-mono font-medium">Node.js</span>
+                <span class="px-4 py-2 rounded-xl bg-slate-200/70 dark:bg-white/5 border border-slate-300/50 dark:border-white/10 text-xs font-mono font-medium">PostgreSQL</span>
+                <span class="px-4 py-2 rounded-xl bg-slate-200/70 dark:bg-white/5 border border-slate-300/50 dark:border-white/10 text-xs font-mono font-medium">Three.js</span>
+                <span class="px-4 py-2 rounded-xl bg-slate-200/70 dark:bg-white/5 border border-slate-300/50 dark:border-white/10 text-xs font-mono font-medium">React.js</span>
+                <span class="px-4 py-2 rounded-xl bg-slate-200/70 dark:bg-white/5 border border-slate-300/50 dark:border-white/10 text-xs font-mono font-medium">Next.js 15</span>
+                <span class="px-4 py-2 rounded-xl bg-slate-200/70 dark:bg-white/5 border border-slate-300/50 dark:border-white/10 text-xs font-mono font-medium">TypeScript</span>
+                <span class="px-4 py-2 rounded-xl bg-slate-200/70 dark:bg-white/5 border border-slate-300/50 dark:border-white/10 text-xs font-mono font-medium">Tailwind CSS</span>
+                <span class="px-4 py-2 rounded-xl bg-slate-200/70 dark:bg-white/5 border border-slate-300/50 dark:border-white/10 text-xs font-mono font-medium">Node.js</span>
+                <span class="px-4 py-2 rounded-xl bg-slate-200/70 dark:bg-white/5 border border-slate-300/50 dark:border-white/10 text-xs font-mono font-medium">PostgreSQL</span>
+                <span class="px-4 py-2 rounded-xl bg-slate-200/70 dark:bg-white/5 border border-slate-300/50 dark:border-white/10 text-xs font-mono font-medium">Three.js</span>
+              </div>
+              <div class="marquee-track reverse">
+                <span class="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-xs font-mono font-medium text-cyan-600 dark:text-cyan-300">Figma UI/UX</span>
+                <span class="px-4 py-2 rounded-xl bg-violet-500/10 border border-violet-500/20 text-xs font-mono font-medium text-violet-600 dark:text-violet-300">Flutter</span>
+                <span class="px-4 py-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs font-mono font-medium text-amber-600 dark:text-amber-300">Python / FastAPI</span>
+                <span class="px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-medium text-emerald-600 dark:text-emerald-300">Docker</span>
+                <span class="px-4 py-2 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs font-mono font-medium text-rose-600 dark:text-rose-300">GraphQL</span>
+                <span class="px-4 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs font-mono font-medium text-indigo-600 dark:text-indigo-300">Firebase</span>
+                <span class="px-4 py-2 rounded-xl bg-sky-500/10 border border-sky-500/20 text-xs font-mono font-medium text-sky-600 dark:text-sky-300">GSAP Motion</span>
+                <span class="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-xs font-mono font-medium text-cyan-600 dark:text-cyan-300">Figma UI/UX</span>
+                <span class="px-4 py-2 rounded-xl bg-violet-500/10 border border-violet-500/20 text-xs font-mono font-medium text-violet-600 dark:text-violet-300">Flutter</span>
+                <span class="px-4 py-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs font-mono font-medium text-amber-600 dark:text-amber-300">Python / FastAPI</span>
+                <span class="px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-medium text-emerald-600 dark:text-emerald-300">Docker</span>
+                <span class="px-4 py-2 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs font-mono font-medium text-rose-600 dark:text-rose-300">GraphQL</span>
+                <span class="px-4 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs font-mono font-medium text-indigo-600 dark:text-indigo-300">Firebase</span>
+                <span class="px-4 py-2 rounded-xl bg-sky-500/10 border border-sky-500/20 text-xs font-mono font-medium text-sky-600 dark:text-sky-300">GSAP Motion</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="py-20 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-10 reveal">
+          <span class="font-mono text-xs uppercase tracking-widest text-violet-500">02 // CAPABILITIES</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2" data-i18n="services_title">សេវាកម្ម និងជំនាញស្នូល</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="spotlight-card rounded-3xl p-6 hover:-translate-y-1.5 reveal">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"></path></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg mb-2" data-i18n="srv_1_title">Web Engineering</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="srv_1_desc">អភិវឌ្ឍន៍គេហទំព័រ និងប្រព័ន្ធ Web App ដែលមានល្បឿនលឿន សុវត្ថិភាពខ្ពស់ និង SEO ល្អប្រសើរ។</p>
+          </div>
+          <div class="spotlight-card rounded-3xl p-6 hover:-translate-y-1.5 reveal">
+            <div class="w-12 h-12 rounded-2xl bg-violet-500/15 text-violet-500 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg mb-2" data-i18n="srv_2_title">UI/UX Design</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="srv_2_desc">រចនាផ្ទៃប្រើប្រាស់ទំនើប Design System និង Prototype ដ៏ទាក់ទាញដោយប្រើប្រាស់ Figma ។</p>
+          </div>
+          <div class="spotlight-card rounded-3xl p-6 hover:-translate-y-1.5 reveal">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg mb-2" data-i18n="srv_3_title">Mobile Apps</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="srv_3_desc">បង្កើតកម្មវិធីទូរស័ព្ទ iOS & Android ប្រកបដោយភាពរលូនជាមួយ Flutter និង React Native ។</p>
+          </div>
+          <div class="spotlight-card rounded-3xl p-6 hover:-translate-y-1.5 reveal">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg mb-2" data-i18n="srv_4_title">Creative Motion</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="srv_4_desc">បន្ថែមចលនា Interactive 3D, WebGL និង Micro-animations ដើម្បីឱ្យគេហទំព័រកាន់តែរស់រវើក។</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="py-20 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-cyan-500">03 // PORTFOLIO</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2" data-i18n="projects_title">ស្នាដៃ និងគម្រោងលេចធ្លោ</h2>
+          </div>
+          <div class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl glass-panel">
+            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-md transition-all" data-i18n="filter_all">ទាំងអស់</button>
+            <button data-filter="web" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-cyan-400 transition-all">Web App</button>
+            <button data-filter="uiux" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-cyan-400 transition-all">UI/UX</button>
+            <button data-filter="mobile" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-cyan-400 transition-all">Mobile</button>
+          </div>
+        </div>
+        <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <section id="experience" class="py-20 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="mb-12 reveal">
+          <span class="font-mono text-xs uppercase tracking-widest text-amber-500">04 // JOURNEY</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2" data-i18n="exp_title">បទពិសោធន៍ និងដំណើរការងារ</h2>
+        </div>
+
+        <div class="relative border-l-2 border-cyan-500/30 pl-8 space-y-8 ml-3">
+          <div class="relative reveal">
+            <span class="absolute -left-[41px] top-2 w-4 h-4 rounded-full bg-cyan-400 ring-4 ring-cyan-500/20 shadow-[0_0_15px_#22d3ee]"></span>
+            <div class="spotlight-card rounded-3xl p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="font-display font-bold text-lg" data-i18n="exp_1_role">Founder & Lead Creative Developer</h3>
+                <span class="font-mono text-xs px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-300">2024 — Present</span>
+              </div>
+              <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-3">RM_Khmer Digital Studio • Cambodia</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="exp_1_desc">
+                ដឹកនាំការបង្កើតគេហទំព័រកម្រិតខ្ពស់ ប្រព័ន្ធ E-Commerce និងកម្មវិធីទូរស័ព្ទសម្រាប់អាជីវកម្មក្នុងស្រុក និងអន្តរជាតិ។
+              </p>
+            </div>
+          </div>
+
+          <div class="relative reveal">
+            <span class="absolute -left-[41px] top-2 w-4 h-4 rounded-full bg-violet-500 ring-4 ring-violet-500/20 shadow-[0_0_15px_#8b5cf6]"></span>
+            <div class="spotlight-card rounded-3xl p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="font-display font-bold text-lg" data-i18n="exp_2_role">Senior Frontend & UI/UX Engineer</h3>
+                <span class="font-mono text-xs px-3 py-1 rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-300">2022 — 2024</span>
+              </div>
+              <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-3">Angkor Tech Solutions • Phnom Penh</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="exp_2_desc">
+                រចនា Design System និងអភិវឌ្ឍន៍ Dashboard ហិរញ្ញវត្ថុដោយប្រើ Next.js, TypeScript និង Tailwind CSS ។
+              </p>
+            </div>
+          </div>
+
+          <div class="relative reveal">
+            <span class="absolute -left-[41px] top-2 w-4 h-4 rounded-full bg-amber-400 ring-4 ring-amber-500/20 shadow-[0_0_15px_#f59e0b]"></span>
+            <div class="spotlight-card rounded-3xl p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="font-display font-bold text-lg" data-i18n="exp_3_role">Full-Stack Web Developer</h3>
+                <span class="font-mono text-xs px-3 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300">2020 — 2022</span>
+              </div>
+              <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-3">Freelance & Open Source • Remote</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="exp_3_desc">
+                ចាប់ផ្ដើមអាជីពជាអ្នកអភិវឌ្ឍន៍ឯករាជ្យ ដោយបានបញ្ចប់គម្រោងជាង 20+ សម្រាប់អតិថិជននៅកម្ពុជា សិង្ហបុរី និងអឺរ៉ុប។
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-10 reveal">
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-500">05 // FEEDBACK</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2" data-i18n="test_title">មតិយោបល់ពីអតិថិជន</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="spotlight-card rounded-3xl p-6 reveal">
+            <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5" data-i18n="test_1_quote">"RM_Khmer ធ្វើការលឿន និងយកចិត្តទុកដាក់ខ្លាំង។ គេហទំព័រហាងអនឡាញរបស់យើងស្អាតទំនើប និងជួយបង្កើនការលក់បានយ៉ាងច្រើន!"</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-sm">SV</div>
+              <div><p class="font-semibold text-sm">Sokha V.</p><p class="text-xs text-slate-500">CEO, KhmerMart</p></div>
+            </div>
+          </div>
+          <div class="spotlight-card rounded-3xl p-6 reveal">
+            <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5" data-i18n="test_2_quote">"ការរចនា UI/UX មានភាពច្នៃប្រឌិតខ្ពស់ និងកូដស្អាតងាយស្រួលថែទាំ។ ពិតជាដៃគូបច្ចេកវិទ្យាដ៏គួរឱ្យទុកចិត្ត!"</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-violet-500/20 text-violet-400 flex items-center justify-center font-bold text-sm">DL</div>
+              <div><p class="font-semibold text-sm">David Lim</p><p class="text-xs text-slate-500">Product Lead, FinPay Asia</p></div>
+            </div>
+          </div>
+          <div class="spotlight-card rounded-3xl p-6 reveal">
+            <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5" data-i18n="test_3_quote">"កម្មវិធីទូរស័ព្ទដែល RM_Khmer បង្កើតមានល្បឿនលឿន និងរលូនខ្លាំង។ អតិថិជនរបស់យើងសរសើរមិនដាច់ពីមាត់។"</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-sm">CR</div>
+              <div><p class="font-semibold text-sm">Channary R.</p><p class="text-xs text-slate-500">Founder, AngkorGo</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="py-20 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-10 reveal">
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-500">06 // CONTACT</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2" data-i18n="contact_title">តោះសហការបង្កើតគម្រោងថ្មី!</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-5 space-y-4 reveal">
+            <div class="spotlight-card rounded-3xl p-5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </span>
+                <div class="min-w-0"><p class="text-xs text-slate-500 dark:text-slate-400">Email</p><p id="copy-email-text" class="font-mono text-sm font-semibold truncate">contact@rmkhmer.dev</p></div>
+              </div>
+              <button onclick="copyText('contact@rmkhmer.dev', 'Email')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 hover:bg-cyan-500 hover:text-white transition-colors shrink-0" data-i18n="btn_copy">ចម្លង</button>
+            </div>
+
+            <div class="spotlight-card rounded-3xl p-5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="w-12 h-12 rounded-2xl bg-violet-500/15 text-violet-500 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
+                </span>
+                <div class="min-w-0"><p class="text-xs text-slate-500 dark:text-slate-400">Telegram</p><p class="font-mono text-sm font-semibold truncate">@RM_Khmer</p></div>
+              </div>
+              <button onclick="copyText('@RM_Khmer', 'Telegram')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-violet-500/15 text-violet-600 dark:text-violet-400 hover:bg-violet-500 hover:text-white transition-colors shrink-0" data-i18n="btn_copy">ចម្លង</button>
+            </div>
+
+            <div class="spotlight-card rounded-3xl p-5">
+              <p class="text-xs text-slate-500 dark:text-slate-400 mb-3" data-i18n="social_label">បណ្ដាញសង្គម</p>
+              <div class="flex flex-wrap gap-2.5">
+                <a href="https://github.com" target="_blank" rel="noreferrer" class="px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-slate-200/70 dark:bg-white/5 hover:bg-cyan-500 hover:text-white transition-colors">GitHub</a>
+                <a href="https://t.me" target="_blank" rel="noreferrer" class="px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-slate-200/70 dark:bg-white/5 hover:bg-sky-500 hover:text-white transition-colors">Telegram</a>
+                <a href="https://facebook.com" target="_blank" rel="noreferrer" class="px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-slate-200/70 dark:bg-white/5 hover:bg-blue-600 hover:text-white transition-colors">Facebook</a>
+                <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-slate-200/70 dark:bg-white/5 hover:bg-indigo-500 hover:text-white transition-colors">LinkedIn</a>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="lg:col-span-7 spotlight-card rounded-3xl p-6 sm:p-8 space-y-5 reveal" novalidate>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="f-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2" data-i18n="form_name">ឈ្មោះរបស់អ្នក</label>
+                <input id="f-name" type="text" required placeholder="RM_Khmer Fan" class="w-full px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-300/60 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all text-sm" />
+              </div>
+              <div>
+                <label for="f-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2" data-i18n="form_email">អ៊ីមែល</label>
+                <input id="f-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-300/60 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all text-sm" />
+              </div>
+            </div>
+            <div>
+              <label for="f-msg" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2" data-i18n="form_msg">សាររបស់អ្នក</label>
+              <textarea id="f-msg" rows="4" required placeholder="ប្រាប់ខ្ញុំអំពីគម្រោងរបស់អ្នក..." class="w-full px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-300/60 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all text-sm resize-none"></textarea>
+            </div>
+            <button type="submit" id="submit-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-cyan-500 via-violet-600 to-indigo-600 hover:shadow-lg hover:shadow-cyan-500/25 hover:-translate-y-0.5 active:scale-95 transition-all">
+              <span data-i18n="form_submit">ផ្ញើសារឥឡូវនេះ</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-slate-200/70 dark:border-white/10 py-8 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <p>&copy; <span id="year"></span> <strong class="text-slate-900 dark:text-white font-display">RM_Khmer</strong>. All rights reserved.</p>
+      <p class="font-mono text-xs">Designed & Built with ❤️ in Cambodia</p>
+    </div>
+  </footer>
+
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="glass-panel max-w-2xl w-full rounded-3xl overflow-hidden shadow-2xl border border-white/15">
+      <div id="modal-banner" class="h-44 sm:h-52 relative flex items-center justify-center p-6">
+        <button id="close-modal" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/45 text-white hover:bg-black/70 flex items-center justify-center transition-colors">✕</button>
+        <div id="modal-preview-ui" class="w-4/5 max-w-sm"></div>
+      </div>
+      <div class="p-6 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 id="modal-title" class="font-display font-bold text-2xl"></h3>
+          <span id="modal-cat" class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-cyan-500/15 text-cyan-500"></span>
+        </div>
+        <p id="modal-desc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Key Features</h4>
+          <ul id="modal-features" class="list-disc list-inside space-y-1 text-sm text-slate-600 dark:text-slate-300"></ul>
+        </div>
+        <div id="modal-stack" class="flex flex-wrap gap-2 pt-1"></div>
+        <div class="flex flex-wrap gap-3 pt-3">
+          <a id="modal-live" href="#" target="_blank" rel="noreferrer" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-violet-600 hover:opacity-90 transition-opacity">Live Demo</a>
+          <a id="modal-code" href="#" target="_blank" rel="noreferrer" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 transition-colors">Source Code</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 glass-panel px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium border border-cyan-500/30">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+    <span id="toast-msg">Success!</span>
+  </div>
+
+  <button id="back-to-top" aria-label="Back to Top" class="fixed bottom-6 left-6 z-40 opacity-0 pointer-events-none translate-y-4 transition-all duration-300 w-11 h-11 rounded-2xl glass-panel shadow-xl flex items-center justify-center text-cyan-500 hover:bg-cyan-500 hover:text-white">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path></svg>
+  </button>
+
+  <script>
+    const i18n = {
+      km: {
+        nav_home: "ទំព័រដើម", nav_about: "អំពីខ្ញុំ", nav_services: "សេវាកម្ម", nav_projects: "គម្រោង", nav_experience: "បទពិសោធន៍", nav_contact: "ទំនាក់ទំនង",
+        hero_badge: "ទំនេរសម្រាប់គម្រោងថ្មី • Available for Projects",
+        hero_greeting: "សួស្តី! ខ្ញុំគឺ",
+        hero_desc: "ខ្ញុំបង្កើតគេហទំព័រ កម្មវិធីទូរស័ព្ទ និងប្រព័ន្ធឌីជីថលកម្រិតខ្ពស់ ដែលផ្ដោតលើល្បឿន ភាពស្រស់ស្អាត និងបទពិសោធន៍អ្នកប្រើប្រាស់ដ៏ល្អឥតខ្ចោះ។",
+        hero_cta_work: "មើលស្នាដៃរបស់ខ្ញុំ", hero_cta_contact: "ទាក់ទងមកខ្ញុំ", card_loc: "កម្ពុជា (Cambodia)",
+        about_title: "អំពី RM_Khmer និងបច្ចេកវិទ្យា", about_bio_title: "ចក្ខុវិស័យ និងការងាររបស់ខ្ញុំ",
+        about_bio_p1: "RM_Khmer គឺជាអ្នកអភិវឌ្ឍន៍កម្មវិធី Full-Stack និងអ្នករចនា UI/UX ដែលមានមូលដ្ឋាននៅប្រទេសកម្ពុជា។ ខ្ញុំរួមបញ្ចូលគ្នារវាងសិល្បៈនៃការរចនាទំនើប និងកូដដែលមានប្រសិទ្ធភាពខ្ពស់ ដើម្បីបង្កើតផលិតផលឌីជីថលដែលលេចធ្លោ។",
+        about_bio_p2: "មិនថាជាគេហទំព័រអាជីវកម្ម ប្រព័ន្ធ SaaS ឬកម្មវិធីទូរស័ព្ទទេ ខ្ញុំតែងតែយកចិត្តទុកដាក់លើរាល់ព័ត៌មានលម្អិតតូចៗ ដើម្បីឱ្យអ្នកប្រើប្រាស់ទទួលបានអារម្មណ៍រលូន និងទំនុកចិត្តខ្ពស់។",
+        loc_label: "ទីតាំង & ម៉ោងផ្ទាល់", loc_city: "សៀមរាប / ភ្នំពេញ, កម្ពុជា",
+        stat_projects: "គម្រោងបានបញ្ចប់", stat_clients: "អតិថិជនពេញចិត្ត", stat_years: "ឆ្នាំនៃបទពិសោធន៍", stat_commits: "Code Commits",
+        tech_title: "បច្ចេកវិទ្យា និងឧបករណ៍ដែលប្រើប្រាស់", services_title: "សេវាកម្ម និងជំនាញស្នូល",
+        srv_1_title: "Web Engineering", srv_1_desc: "អភិវឌ្ឍន៍គេហទំព័រ និងប្រព័ន្ធ Web App ដែលមានល្បឿនលឿន សុវត្ថិភាពខ្ពស់ និង SEO ល្អប្រសើរ។",
+        srv_2_title: "UI/UX Design", srv_2_desc: "រចនាផ្ទៃប្រើប្រាស់ទំនើប Design System និង Prototype ដ៏ទាក់ទាញដោយប្រើប្រាស់ Figma ។",
+        srv_3_title: "Mobile Apps", srv_3_desc: "បង្កើតកម្មវិធីទូរស័ព្ទ iOS & Android ប្រកបដោយភាពរលូនជាមួយ Flutter និង React Native ។",
+        srv_4_title: "Creative Motion", srv_4_desc: "បន្ថែមចលនា Interactive 3D, WebGL និង Micro-animations ដើម្បីឱ្យគេហទំព័រកាន់តែរស់រវើក។",
+        projects_title: "ស្នាដៃ និងគម្រោងលេចធ្លោ", filter_all: "ទាំងអស់", exp_title: "បទពិសោធន៍ និងដំណើរការងារ",
+        exp_1_role: "Founder & Lead Creative Developer", exp_1_desc: "ដឹកនាំការបង្កើតគេហទំព័រកម្រិតខ្ពស់ ប្រព័ន្ធ E-Commerce និងកម្មវិធីទូរស័ព្ទសម្រាប់អាជីវកម្មក្នុងស្រុក និងអន្តរជាតិ។",
+        exp_2_role: "Senior Frontend & UI/UX Engineer", exp_2_desc: "រចនា Design System និងអភិវឌ្ឍន៍ Dashboard ហិរញ្ញវត្ថុដោយប្រើ Next.js, TypeScript និង Tailwind CSS ។",
+        exp_3_role: "Full-Stack Web Developer", exp_3_desc: "ចាប់ផ្ដើមអាជីពជាអ្នកអភិវឌ្ឍន៍ឯករាជ្យ ដោយបានបញ្ចប់គម្រោងជាង 20+ សម្រាប់អតិថិជននៅកម្ពុជា សិង្ហបុរី និងអឺរ៉ុប។",
+        test_title: "មតិយោបល់ពីអតិថិជន",
+        test_1_quote: "\"RM_Khmer ធ្វើការលឿន និងយកចិត្តទុកដាក់ខ្លាំង។ គេហទំព័រហាងអនឡាញរបស់យើងស្អាតទំនើប និងជួយបង្កើនការលក់បានយ៉ាងច្រើន!\"",
+        test_2_quote: "\"ការរចនា UI/UX មានភាពច្នៃប្រឌិតខ្ពស់ និងកូដស្អាតងាយស្រួលថែទាំ។ ពិតជាដៃគូបច្ចេកវិទ្យាដ៏គួរឱ្យទុកចិត្ត!\"",
+        test_3_quote: "\"កម្មវិធីទូរស័ព្ទដែល RM_Khmer បង្កើតមានល្បឿនលឿន និងរលូនខ្លាំង។ អតិថិជនរបស់យើងសរសើរមិនដាច់ពីមាត់។\"",
+        contact_title: "តោះសហការបង្កើតគម្រោងថ្មី!", btn_copy: "ចម្លង", social_label: "បណ្ដាញសង្គម",
+        form_name: "ឈ្មោះរបស់អ្នក", form_email: "អ៊ីមែល", form_msg: "សាររបស់អ្នក", form_submit: "ផ្ញើសារឥឡូវនេះ"
+      },
+      en: {
+        nav_home: "Home", nav_about: "About", nav_services: "Services", nav_projects: "Projects", nav_experience: "Experience", nav_contact: "Contact",
+        hero_badge: "Available for New Projects • Open to Work", hero_greeting: "Hello, I am",
+        hero_desc: "I craft high-performance web applications, mobile apps, and digital experiences focused on speed, visual elegance, and effortless usability.",
+        hero_cta_work: "Explore My Work", hero_cta_contact: "Get In Touch", card_loc: "Cambodia (UTC+7)",
+        about_title: "About RM_Khmer & Tech Stack", about_bio_title: "Vision & Craftsmanship",
+        about_bio_p1: "RM_Khmer is a Full-Stack Developer and UI/UX Designer based in Cambodia. I blend modern visual artistry with rock-solid engineering to build digital products that stand out.",
+        about_bio_p2: "Whether it's a flagship business website, a SaaS platform, or a mobile app, I obsess over micro-interactions and performance to deliver memorable user experiences.",
+        loc_label: "Location & Live Time", loc_city: "Siem Reap / Phnom Penh, Cambodia",
+        stat_projects: "Projects Completed", stat_clients: "Happy Clients", stat_years: "Years Experience", stat_commits: "Code Commits",
+        tech_title: "Technologies & Tools I Use", services_title: "Services & Capabilities",
+        srv_1_title: "Web Engineering", srv_1_desc: "Building blazing-fast, secure, and SEO-optimized websites and scalable full-stack web apps.",
+        srv_2_title: "UI/UX Design", srv_2_desc: "Crafting sleek interfaces, scalable design systems, and interactive prototypes in Figma.",
+        srv_3_title: "Mobile Apps", srv_3_desc: "Developing smooth cross-platform iOS & Android applications with Flutter and React Native.",
+        srv_4_title: "Creative Motion", srv_4_desc: "Elevating digital products with 3D interactions, WebGL, and fluid micro-animations.",
+        projects_title: "Featured Projects", filter_all: "All", exp_title: "Experience & Milestones",
+        exp_1_role: "Founder & Lead Creative Developer", exp_1_desc: "Leading the design and engineering of luxury websites, E-Commerce platforms, and mobile apps for local and global brands.",
+        exp_2_role: "Senior Frontend & UI/UX Engineer", exp_2_desc: "Architected modular design systems and real-time fintech dashboards using Next.js, TypeScript, and Tailwind CSS.",
+        exp_3_role: "Full-Stack Web Developer", exp_3_desc: "Launched my independent career, shipping 20+ production projects for clients across Cambodia, Singapore, and Europe.",
+        test_title: "Client Feedback",
+        test_1_quote: "\"RM_Khmer works fast with incredible attention to detail. Our new e-commerce platform looks stunning and boosted our sales!\"",
+        test_2_quote: "\"Top-tier UI/UX creativity paired with clean, maintainable code. Truly a reliable technology partner!\"",
+        test_3_quote: "\"The mobile app RM_Khmer built is silky smooth and lightning fast. Our customers absolutely love it.\"",
+        contact_title: "Let's Build Something Iconic!", btn_copy: "Copy", social_label: "Social Channels",
+        form_name: "Your Name", form_email: "Email Address", form_msg: "Your Message", form_submit: "Send Message"
+      }
+    };
+
+    let currentLang = 'km';
+
+    const projects = [
+      { id: 1, category: "web", catLabel: "Web App", gradient: "from-cyan-500 via-blue-600 to-violet-600", title: { km: "KhmerMart E-Commerce", en: "KhmerMart E-Commerce" }, summary: { km: "ប្រព័ន្ធលក់ទំនិញអនឡាញទំនើប គាំទ្រ KHQR និងការគ្រប់គ្រងស្តុកផ្ទាល់។", en: "Modern Cambodian e-commerce platform with instant KHQR checkout and live inventory." }, desc: { km: "ប្រព័ន្ធ E-Commerce ពេញលេញដែលរចនាឡើងសម្រាប់អាជីវកម្មនៅកម្ពុជា មានល្បឿនលឿន គាំទ្រការទូទាត់ ABA/KHQR និងផ្ទាំងគ្រប់គ្រង Admin ដ៏ទំនើប។", en: "Full-featured e-commerce platform tailored for Cambodia with blazing-fast SSR, KHQR payments, and real-time analytics." }, features: ["Instant KHQR & Card Checkout", "Real-time Inventory & Order Tracking", "Bilingual KM/EN Storefront"], stack: ["Next.js", "TypeScript", "Tailwind", "PostgreSQL"], live: "https://example.com", code: "https://github.com" },
+      { id: 2, category: "mobile", catLabel: "Mobile", gradient: "from-amber-500 via-orange-600 to-rose-600", title: { km: "AngkorGo Travel Super-App", en: "AngkorGo Travel Super-App" }, summary: { km: "កម្មវិធីទេសចរណ៍ឆ្លាតវៃសម្រាប់កក់សណ្ឋាគារ ទិញសំបុត្រ និងមគ្គុទ្ទេសក៍ AI ។", en: "Smart travel super-app for hotel booking, temple guides, and AI trip planning." }, desc: { km: "កម្មវិធីទូរស័ព្ទដែលជួយភ្ញៀវទេសចរស្វែងរកទីតាំងប្រវត្តិសាស្ត្រនៅសៀមរាប កក់ឡាន/សណ្ឋាគារ និងមានផែនទី Offline ។", en: "All-in-one Cambodia travel companion featuring interactive temple maps, instant bookings, and offline audio guides." }, features: ["Offline Interactive Angkor Map", "AI Itinerary Generator", "Seamless iOS & Android Experience"], stack: ["Flutter", "Firebase", "Google Maps", "Node.js"], live: "https://example.com", code: "https://github.com" },
+      { id: 3, category: "web", catLabel: "Web App", gradient: "from-emerald-500 via-teal-600 to-cyan-600", title: { km: "FinPulse Analytics Dashboard", en: "FinPulse Analytics Dashboard" }, summary: { km: "ផ្ទាំងគ្រប់គ្រងហិរញ្ញវត្ថុ Real-Time ជាមួយក្រាហ្វិកទិន្នន័យច្បាស់លាស់។", en: "Real-time fintech analytics dashboard with live charts and multi-currency tracking." }, desc: { km: "ប្រព័ន្ធតាមដានចំណូល-ចំណាយ និងសាច់ប្រាក់សម្រាប់ក្រុមហ៊ុន Fintech ដោយមានប្រព័ន្ធសុវត្ថិភាពខ្ពស់ និងរបាយការណ៍ស្វ័យប្រវត្តិ។", en: "Enterprise financial intelligence suite built for high-frequency monitoring, automated reporting, and role-based security." }, features: ["Live WebSocket Cashflow Charts", "Automated PDF/CSV Exports", "Dark/Light Adaptive Theme"], stack: ["React", "TypeScript", "D3.js", "FastAPI"], live: "https://example.com", code: "https://github.com" },
+      { id: 4, category: "uiux", catLabel: "UI/UX", gradient: "from-violet-600 via-purple-600 to-fuchsia-600", title: { km: "Kampuchea AI Chat Studio", en: "Kampuchea AI Chat Studio" }, summary: { km: "ការរចនាផ្ទៃប្រើប្រាស់ AI Assistant ដ៏ទំនើប គាំទ្រភាសាខ្មែរបានយ៉ាងល្អ។", en: "Sleek AI Assistant workspace UI/UX designed with native Khmer typography support." }, desc: { km: "គម្រោងរចនា Design System និង UI/UX សម្រាប់កម្មវិធី AI Chat ដែលផ្ដោតលើភាពងាយស្រួលអានអក្សរខ្មែរ និងលំហូរការងាររហ័ស។", en: "Complete Figma design system and interactive prototype for a bilingual Khmer/English AI workspace." }, features: ["60+ Reusable Figma Components", "Khmer Typography Optimization", "Interactive Prototype Flows"], stack: ["Figma", "Design System", "Prototyping", "Tailwind"], live: "https://example.com", code: "https://github.com" },
+      { id: 5, category: "uiux", catLabel: "UI/UX", gradient: "from-indigo-600 via-sky-500 to-cyan-400", title: { km: "NovaCloud SaaS Landing", en: "NovaCloud SaaS Landing" }, summary: { km: "គេហទំព័រណែនាំផលិតផល SaaS បែប Luxury ជាមួយចលនា Scroll រលូន។", en: "High-converting luxury SaaS landing page with fluid scroll choreography." }, desc: { km: "គេហទំព័រ Landing Page ដែលរចនាឡើងដើម្បីទាក់ទាញអតិថិជន B2B ដោយប្រើប្រាស់ Glassmorphism និងពន្លឺ Spotlight ។", en: "Award-style SaaS marketing flagship engineered for 99+ Lighthouse performance and maximum conversion." }, features: ["Custom SVG Product Illustrations", "Interactive Pricing Calculator", "99/100 Lighthouse Score"], stack: ["Next.js", "Tailwind", "GSAP", "Figma"], live: "https://example.com", code: "https://github.com" },
+      { id: 6, category: "mobile", catLabel: "Mobile", gradient: "from-rose-500 via-pink-600 to-violet-600", title: { km: "RM 3D Creative Showcase", en: "RM 3D Creative Showcase" }, summary: { km: "បទពិសោធន៍ Interactive 3D Portfolio ដែលអាចបង្វិល និងប៉ះបានផ្ទាល់។", en: "Interactive 3D creative portfolio experience with real-time WebGL shaders." }, desc: { km: "ការពិសោធន៍ច្នៃប្រឌិតរវាង WebGL និង Mobile Touch Gestures ដើម្បីបង្ហាញស្នាដៃឌីជីថលបែបថ្មី។", en: "Experimental interactive showcase combining Three.js 3D scenes with buttery-smooth touch gestures." }, features: ["60FPS WebGL Particle Engine", "Touch-Friendly 3D Controls", "Zero-Latency Transitions"], stack: ["Three.js", "React Native", "GLSL", "TypeScript"], live: "https://example.com", code: "https://github.com" }
+    ];
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      document.getElementById('lang-km').className = lang === 'km' ? 'text-cyan-600 dark:text-cyan-400 font-bold' : 'opacity-50';
+      document.getElementById('lang-en').className = lang === 'en' ? 'text-cyan-600 dark:text-cyan-400 font-bold' : 'opacity-50';
+      const activeFilter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+      renderProjects(activeFilter);
+    }
+    document.getElementById('lang-toggle').addEventListener('click', () => applyLanguage(currentLang === 'km' ? 'en' : 'km'));
+
+    const htmlEl = document.documentElement;
+    if (localStorage.getItem('rm_theme') === 'light') htmlEl.classList.remove('dark');
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('rm_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    const mobileMenu = document.getElementById('mobile-menu');
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    const roles = ["Full-Stack Developer", "UI/UX Designer", "Creative Coder", "Mobile App Architect"];
+    const typeEl = document.getElementById('typewriter-text');
+    let rIdx = 0, cIdx = 0, deleting = false;
+    function typeTick() {
+      const word = roles[rIdx];
+      typeEl.textContent = word.substring(0, cIdx);
+      let speed = deleting ? 40 : 85;
+      if (!deleting && cIdx === word.length) { speed = 1700; deleting = true; }
+      else if (deleting && cIdx === 0) { deleting = false; rIdx = (rIdx + 1) % roles.length; speed = 300; }
+      cIdx += deleting ? -1 : 1;
+      setTimeout(typeTick, speed);
+    }
+    typeTick();
+
+    const holoCard = document.getElementById('holo-card');
+    if (holoCard) {
+      holoCard.addEventListener('mousemove', (e) => {
+        const rect = holoCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        holoCard.style.transform = `rotateY(${(x - 0.5) * 16}deg) rotateX(${-(y - 0.5) * 16}deg)`;
+        holoCard.style.setProperty('--sheen-x', `${x * 100}%`);
+        holoCard.style.setProperty('--sheen-y', `${y * 100}%`);
+      });
+      holoCard.addEventListener('mouseleave', () => { holoCard.style.transform = 'rotateY(0deg) rotateX(0deg)'; });
+    }
+
+    function bindSpotlights() {
+      document.querySelectorAll('.spotlight-card').forEach(card => {
+        card.onmousemove = (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        };
+      });
+    }
+    bindSpotlights();
+
+    function updateCambodiaTime() {
+      const now = new Date();
+      const formatter = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Phnom_Penh', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+      document.getElementById('cambodia-time').textContent = formatter.format(now);
+    }
+    updateCambodiaTime();
+    setInterval(updateCambodiaTime, 1000);
+
+    const projectsGrid = document.getElementById('projects-grid');
+    function renderProjects(filter = 'all') {
+      const list = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+      projectsGrid.innerHTML = list.map(p => `
+        <article class="spotlight-card rounded-3xl overflow-hidden flex flex-col group hover:-translate-y-1.5">
+          <div onclick="openModal(${p.id})" class="cursor-pointer h-44 bg-gradient-to-br ${p.gradient} p-5 relative overflow-hidden flex items-end">
+            <div class="absolute inset-0 bg-black/15 group-hover:bg-black/0 transition-colors"></div>
+            <div class="relative z-10 w-full rounded-xl bg-black/30 backdrop-blur-md border border-white/25 p-3 text-white transform group-hover:scale-[1.03] transition-transform">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-400"></span><span class="w-2 h-2 rounded-full bg-amber-300"></span><span class="w-2 h-2 rounded-full bg-emerald-400"></span></div>
+                <span class="text-[9px] font-mono opacity-80">RM_Khmer UI</span>
+              </div>
+              <div class="h-2 w-3/4 bg-white/70 rounded-full mb-1.5"></div>
+              <div class="grid grid-cols-3 gap-1.5 mt-2"><div class="h-5 rounded bg-white/20"></div><div class="h-5 rounded bg-white/30"></div><div class="h-5 rounded bg-white/15"></div></div>
+            </div>
+            <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold bg-black/40 text-white backdrop-blur-sm">${p.catLabel}</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <h3 onclick="openModal(${p.id})" class="cursor-pointer font-display font-bold text-lg group-hover:text-cyan-400 transition-colors mb-2">${p.title[currentLang]}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4 flex-1">${p.summary[currentLang]}</p>
+            <div class="flex flex-wrap gap-1.5 mb-5">${p.stack.map(s => `<span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-200/70 dark:bg-white/5 border border-slate-300/40 dark:border-white/10">${s}</span>`).join('')}</div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-200/60 dark:border-white/10 text-xs font-semibold">
+              <button onclick="openModal(${p.id})" class="text-cyan-600 dark:text-cyan-400 hover:underline">${currentLang === 'km' ? 'មើលលម្អិត →' : 'View Details →'}</button>
+              <div class="flex gap-3 text-slate-500 dark:text-slate-400">
+                <a href="${p.live}" target="_blank" rel="noreferrer" class="hover:text-cyan-400">Live</a>
+                <a href="${p.code}" target="_blank" rel="noreferrer" class="hover:text-cyan-400">Code</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      bindSpotlights();
+    }
+    renderProjects();
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('active', 'bg-gradient-to-r', 'from-cyan-500', 'to-violet-600', 'text-white', 'shadow-md');
+          b.classList.add('text-slate-600', 'dark:text-slate-300');
+        });
+        btn.classList.add('active', 'bg-gradient-to-r', 'from-cyan-500', 'to-violet-600', 'text-white', 'shadow-md');
+        btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    const modal = document.getElementById('project-modal');
+    window.openModal = function(id) {
+      const p = projects.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('modal-banner').className = `h-44 sm:h-52 relative flex items-center justify-center p-6 bg-gradient-to-br ${p.gradient}`;
+      document.getElementById('modal-title').textContent = p.title[currentLang];
+      document.getElementById('modal-cat').textContent = p.catLabel;
+      document.getElementById('modal-desc').textContent = p.desc[currentLang];
+      document.getElementById('modal-features').innerHTML = p.features.map(f => `<li>${f}</li>`).join('');
+      document.getElementById('modal-stack').innerHTML = p.stack.map(t => `<span class="px-3 py-1 rounded-xl text-xs font-mono bg-cyan-500/15 text-cyan-500">${t}</span>`).join('');
+      document.getElementById('modal-live').href = p.live;
+      document.getElementById('modal-code').href = p.code;
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+    function closeModal() { modal.classList.add('hidden'); modal.classList.remove('flex'); document.body.style.overflow = ''; }
+    document.getElementById('close-modal').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-msg');
+    let toastTimer;
+    function showToast(text) {
+      toastMsg.textContent = text;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+    }
+
+    window.copyText = function(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      showToast(currentLang === 'km' ? `បានចម្លង ${label} រួចរាល់!` : `${label} copied to clipboard!`);
+    };
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const n = document.getElementById('f-name').value.trim();
+      const em = document.getElementById('f-email').value.trim();
+      const m = document.getElementById('f-msg').value.trim();
+      if (!n || !em.includes('@') || !m) { showToast(currentLang === 'km' ? 'សូមបំពេញព័ត៌មានឱ្យបានត្រឹមត្រូវ!' : 'Please fill all fields with a valid email.'); return; }
+      e.target.reset();
+      showToast(currentLang === 'km' ? 'ផ្ញើសារជោគជ័យ! RM_Khmer នឹងឆ្លើយតបឆាប់ៗ។' : 'Message sent! RM_Khmer will reply soon.');
+    });
+
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('.counter').forEach(counter => {
+            if (counter.dataset.done) return;
+            counter.dataset.done = "1";
+            const target = +counter.dataset.target;
+            const duration = 1200;
+            const start = performance.now();
+            function step(now) {
+              const progress = Math.min((now - start) / duration, 1);
+              counter.textContent = Math.floor(progress * target);
+              if (progress < 1) requestAnimationFrame(step);
+              else counter.textContent = target;
+            }
+            requestAnimationFrame(step);
+          });
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    const progressBar = document.getElementById('scroll-progress');
+    const backBtn = document.getElementById('back-to-top');
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = `${(scrollTop / docHeight) * 100}%`;
+      if (scrollTop > 400) backBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+      else backBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 150;
+        if (scrollTop >= top && scrollTop < top + sec.offsetHeight) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          const active = document.querySelector(`.nav-link[href="#${sec.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let mouse = { x: null, y: null };
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; initParticles(); }
+    function initParticles() {
+      particles = [];
+      const count = Math.min(Math.floor(window.innerWidth / 24), 55);
+      for (let i = 0; i < count; i++) {
+        particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45, r: Math.random() * 1.8 + 0.8 });
+      }
+    }
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const isDark = htmlEl.classList.contains('dark');
+      const dotColor = isDark ? 'rgba(34, 211, 238, 0.55)' : 'rgba(99, 102, 241, 0.4)';
+      const lineBase = isDark ? '139, 92, 246' : '99, 102, 241';
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = dotColor; ctx.fill();
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 130) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y); ctx.strokeStyle = `rgba(${lineBase}, ${(1 - dist / 130) * 0.18})`; ctx.lineWidth = 0.8; ctx.stroke(); }
+        }
+        if (mouse.x !== null) {
+          const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+          if (mDist < 150) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.strokeStyle = `rgba(34, 211, 238, ${(1 - mDist / 150) * 0.25})`; ctx.lineWidth = 0.9; ctx.stroke(); }
+        }
+      }
+      requestAnimationFrame(animateCanvas);
+    }
+    window.onload = function() { resizeCanvas(); animateCanvas(); };
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="600" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#312e81"/><stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#g2)"/>
+  <circle cx="90" cy="300" r="120" fill="#ffffff" fill-opacity="0.08"/>
+  <rect x="80" y="65" width="440" height="230" rx="18" fill="#0f172a" fill-opacity="0.7" stroke="#c4b5fd" stroke-opacity="0.4"/>
+  <rect x="110" y="96" width="120" height="130" rx="12" fill="#1e1b4b" stroke="#8b5cf6"/>
+  <rect x="245" y="96" width="120" height="130" rx="12" fill="#1e1b4b" stroke="#8b5cf6"/>
+  <rect x="380" y="96" width="110" height="130" rx="12" fill="#E1232E" fill-opacity="0.85"/>
+  <text x="435" y="155" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="800" font-size="18">KHQR</text>
+  <text x="435" y="182" text-anchor="middle" fill="#fecaca" font-family="Arial, sans-serif" font-size="12">READY</text>
+  <text x="110" y="264" fill="#ffffff" font-family="Arial, sans-serif" font-weight="700" font-size="22">E-COMMERCE FULLSTACK KIT</text>
+</svg>

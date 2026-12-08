@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String   @id @default(cuid())
+  name             String
+  email            String   @unique
+  password         String
+  role             String   @default("CUSTOMER") // ADMIN | CUSTOMER
+  telegramUsername String?
+  createdAt        DateTime @default(now())
+  orders           Order[]
+}
+
+model Product {
+  id              String      @id @default(cuid())
+  title           String
+  slug            String      @unique
+  description     String
+  priceUsd        Float
+  category        String      // SOURCE_CODE | ACCOUNT | COURSE | SERVICE
+  imageUrl        String
+  demoUrl          String?
+  deliveryContent  String
+  deliveryFilePath String?
+  deliveryFileName String?
+  stock            Int         @default(10)
+  buildStatus      String      @default("CREATED") // CREATED | NOT_CREATED
+  isActive        Boolean     @default(true)
+  createdAt       DateTime    @default(now())
+  orderItems      OrderItem[]
+}
+
+model Order {
+  id               String      @id @default(cuid())
+  orderCode        String      @unique
+  userId           String?
+  user             User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerName     String
+  customerTelegram String
+  customerGmail    String?
+  totalUsd         Float
+  totalKhr         Int
+  paymentStatus    String      @default("PENDING") // PENDING | APPROVED | REJECTED
+  receiptImageUrl  String      @default("")
+  khqrString       String?
+  bakongMd5        String?
+  bakongTxHash     String?     @unique
+  paidAt           DateTime?
+  createdAt        DateTime    @default(now())
+  items            OrderItem[]
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  quantity  Int
+  priceUsd  Float
+}
+
+model CustomRequest {
+  id              String   @id @default(cuid())
+  customerName    String
+  telegramContact String
+  serviceType     String
+  budget          String
+  details         String
+  status          String   @default("NEW") // NEW | IN_PROGRESS | COMPLETED
+  createdAt       DateTime @default(now())
+}

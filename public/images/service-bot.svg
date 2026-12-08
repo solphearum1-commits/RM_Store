@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <defs>
+    <linearGradient id="g8" x1="0" y1="0" x2="600" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#134e4a"/><stop offset="1" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#g8)"/>
+  <rect x="80" y="68" width="440" height="224" rx="18" fill="#0f172a" fill-opacity="0.74" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="300" y="155" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="800" font-size="28">TELEGRAM SHOP BOT</text>
+  <text x="300" y="195" text-anchor="middle" fill="#bae6fd" font-family="Arial, sans-serif" font-size="16">Auto Checkout • KHQR • Instant Reports</text>
+  <rect x="215" y="222" width="170" height="36" rx="18" fill="#0ea5e9"/>
+  <text x="300" y="246" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="700" font-size="14">CUSTOM BUILT</text>
+</svg>

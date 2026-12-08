@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <defs>
+    <linearGradient id="g5" x1="0" y1="0" x2="600" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#064e3b"/><stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#g5)"/>
+  <rect x="85" y="70" width="430" height="220" rx="18" fill="#022c22" fill-opacity="0.72" stroke="#5eead4" stroke-opacity="0.4"/>
+  <circle cx="300" cy="148" r="34" fill="#14b8a6"/>
+  <polygon points="290,132 320,148 290,164" fill="#ffffff"/>
+  <text x="300" y="220" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="800" font-size="24">NEXT.JS 15 &amp; PRISMA</text>
+  <text x="300" y="250" text-anchor="middle" fill="#99f6e4" font-family="Arial, sans-serif" font-size="15">45 HD Video Lessons • Khmer Language</text>
+</svg>

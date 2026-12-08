@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <defs>
+    <!-- Deep luxury obsidian-sapphire backdrop -->
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="48%" stop-color="#0d1538"/>
+      <stop offset="100%" stop-color="#170e2e"/>
+    </linearGradient>
+
+    <!-- Ambient aurora glows -->
+    <radialGradient id="glowBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Glass card surface & golden-blue rim -->
+    <linearGradient id="glassFill" x1="120" y1="90" x2="680" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="50%" stop-color="#1e293b" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="glassBorder" x1="120" y1="90" x2="680" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#c084fc" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.75"/>
+    </linearGradient>
+
+    <!-- Gemini crystalline sparkle gradient -->
+    <linearGradient id="geminiStar" x1="330" y1="108" x2="470" y2="248" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="45%" stop-color="#818cf8"/>
+      <stop offset="80%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#fde047"/>
+    </linearGradient>
+
+    <!-- Metallic gold VIP pill -->
+    <linearGradient id="goldPill" x1="270" y1="348" x2="530" y2="394" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="45%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+
+    <!-- Soft blur filters -->
+    <filter id="blurBig" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="42"/>
+    </filter>
+    <filter id="starGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity="0.09"/>
+    </pattern>
+  </defs>
+
+  <!-- Background & subtle dot matrix -->
+  <rect width="800" height="480" fill="url(#bg)"/>
+  <rect width="800" height="480" fill="url(#dotGrid)"/>
+
+  <!-- Ambient glowing aurora orbs -->
+  <circle cx="200" cy="140" r="190" fill="url(#glowBlue)" filter="url(#blurBig)"/>
+  <circle cx="620" cy="160" r="200" fill="url(#glowViolet)" filter="url(#blurBig)"/>
+  <circle cx="430" cy="390" r="180" fill="url(#glowGold)" filter="url(#blurBig)"/>
+
+  <!-- Floating Glassmorphism Center Card (plenty of top margin for overlay badges) -->
+  <rect x="92" y="88" width="616" height="334" rx="28" fill="url(#glassFill)" stroke="url(#glassBorder)" stroke-width="1.8"/>
+
+  <!-- Subtle top inner shine line -->
+  <line x1="160" y1="89" x2="640" y2="89" stroke="#ffffff" stroke-opacity="0.38" stroke-width="1.5"/>
+
+  <!-- Left decorative feature chip: Google One 2TB -->
+  <g transform="translate(128, 140)">
+    <rect width="154" height="62" rx="16" fill="#0f172a" fill-opacity="0.65" stroke="#38bdf8" stroke-opacity="0.35"/>
+    <!-- 4-color Google One ring -->
+    <circle cx="30" cy="31" r="13" stroke="#4285F4" stroke-width="4" stroke-dasharray="22 60" stroke-dashoffset="0"/>
+    <circle cx="30" cy="31" r="13" stroke="#EA4335" stroke-width="4" stroke-dasharray="22 60" stroke-dashoffset="-20"/>
+    <circle cx="30" cy="31" r="13" stroke="#FBBC05" stroke-width="4" stroke-dasharray="22 60" stroke-dashoffset="-41"/>
+    <circle cx="30" cy="31" r="13" stroke="#34A853" stroke-width="4" stroke-dasharray="22 60" stroke-dashoffset="-61"/>
+    <text x="54" y="28" fill="#ffffff" font-family="Arial, sans-serif" font-weight="800" font-size="14">Google One</text>
+    <text x="54" y="46" fill="#7dd3fc" font-family="Arial, sans-serif" font-weight="700" font-size="12">2TB Cloud Storage</text>
+  </g>
+
+  <!-- Right decorative feature chip: Deep Research & 2.5 Pro -->
+  <g transform="translate(518, 140)">
+    <rect width="154" height="62" rx="16" fill="#0f172a" fill-opacity="0.65" stroke="#c084fc" stroke-opacity="0.35"/>
+    <circle cx="28" cy="31" r="12" fill="#8b5cf6" fill-opacity="0.25" stroke="#c084fc"/>
+    <path d="M28 23L30.2 28.8L36 31L30.2 33.2L28 39L25.8 33.2L20 31L25.8 28.8L28 23Z" fill="#e9d5ff"/>
+    <text x="50" y="28" fill="#ffffff" font-family="Arial, sans-serif" font-weight="800" font-size="13">AI Advanced</text>
+    <text x="50" y="46" fill="#e9d5ff" font-family="Arial, sans-serif" font-weight="600" font-size="11.5">Gmail • Docs • Veo</text>
+  </g>
+
+  <!-- Center Luminous 3D Gemini Sparkle -->
+  <g filter="url(#starGlow)">
+    <circle cx="400" cy="172" r="56" fill="#6366f1" fill-opacity="0.18"/>
+    <path d="M400 104C404 142 430 168 468 172C430 176 404 202 400 240C396 202 370 176 332 172C370 168 396 142 400 104Z" fill="url(#geminiStar)"/>
+    <path d="M400 124C403 150 422 169 448 172C422 175 403 194 400 220C397 194 378 175 352 172C378 169 397 150 400 124Z" fill="#ffffff" fill-opacity="0.88"/>
+  </g>
+  <!-- Tiny accent stars -->
+  <path d="M466 116L468.5 123.5L476 126L468.5 128.5L466 136L463.5 128.5L456 126L463.5 123.5L466 116Z" fill="#fde047" fill-opacity="0.9"/>
+  <path d="M332 122L334 127L339 129L334 131L332 136L330 131L325 129L330 127L332 122Z" fill="#7dd3fc" fill-opacity="0.85"/>
+
+  <!-- Main Title Typography -->
+  <text x="400" y="286" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="38" letter-spacing="1.5">GEMINI PRO + 2TB</text>
+  <text x="400" y="318" text-anchor="middle" fill="#cbd5e1" font-family="Arial, sans-serif" font-weight="500" font-size="16" letter-spacing="0.4">Official Gmail Activation • Full 18-Month Warranty</text>
+
+  <!-- Metallic Gold 18 MONTHS VIP Pill -->
+  <rect x="234" y="346" width="332" height="46" rx="23" fill="url(#goldPill)"/>
+  <text x="400" y="375" text-anchor="middle" fill="#0f172a" font-family="Arial, sans-serif" font-weight="900" font-size="17" letter-spacing="1.1">★ 18 MONTHS VIP • BEST VALUE</text>
+</svg>

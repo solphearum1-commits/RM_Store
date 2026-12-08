@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 33% 98%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 230 85% 56%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 220 26% 93%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 220 24% 94%;
+    --muted-foreground: 215.4 16.3% 44%;
+    --accent: 226 100% 96%;
+    --accent-foreground: 230 85% 48%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 20% 88%;
+    --input: 220 20% 88%;
+    --ring: 230 85% 56%;
+    --radius: 0.85rem;
+  }
+
+  .dark {
+    --background: 228 45% 5%;
+    --foreground: 213 31% 95%;
+    --card: 226 38% 9%;
+    --card-foreground: 213 31% 95%;
+    --popover: 226 38% 9%;
+    --popover-foreground: 213 31% 95%;
+    --primary: 224 92% 64%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 224 30% 15%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 224 30% 14%;
+    --muted-foreground: 215 20.2% 68%;
+    --accent: 224 34% 17%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 68% 54%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 224 26% 18%;
+    --input: 224 26% 18%;
+    --ring: 224 92% 64%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    line-height: 1.7;
+  }
+}
+
+/* Premium shimmer gradient text */
+.text-shimmer {
+  background: linear-gradient(110deg, #2563eb 0%, #6366f1 28%, #06b6d4 55%, #8b5cf6 80%, #2563eb 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rmShimmer 6s linear infinite;
+}
+
+.dark .text-shimmer {
+  background: linear-gradient(110deg, #38bdf8 0%, #818cf8 28%, #22d3ee 55%, #c084fc 80%, #38bdf8 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes rmShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+/* Subtle dot-grid backdrop */
+.bg-dot-grid {
+  background-image: radial-gradient(hsl(var(--primary) / 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.55);
+}
