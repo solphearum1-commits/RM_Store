@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RM_Store — 9:16 TikTok & Reels Promo Video Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Kantumruy Pro', system-ui, sans-serif;
+      background: #060913;
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+    .stage {
+      background: #0d1324;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 24px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    canvas {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 9 / 16;
+      border-radius: 18px;
+      background: #070b18;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .btn-row { display: flex; gap: 10px; width: 100%; }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 16px;
+      transition: 0.15s;
+    }
+    .btn-play { flex: 1; background: rgba(255,255,255,0.1); color: #fff; }
+    .btn-play:hover { background: rgba(255,255,255,0.18); }
+    .btn-rec {
+      flex: 2;
+      background: linear-gradient(135deg, #2563eb, #6366f1, #06b6d4);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(79,70,229,0.4);
+    }
+    .btn-rec:disabled { opacity: 0.6; cursor: wait; }
+    .progress {
+      width: 100%;
+      height: 8px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #818cf8, #fde047); }
+    .status { font-size: 12px; color: #94a3b8; text-align: center; }
+    .panel {
+      background: #0d1324;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    h1 { font-size: 22px; color: #fff; }
+    h2 { font-size: 16px; color: #38bdf8; margin-bottom: 8px; }
+    .script-box {
+      background: #070b18;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+    }
+    .scene-tag { color: #fde047; font-weight: 700; }
+    .copy-btn {
+      align-self: flex-start;
+      background: rgba(56,189,248,0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56,189,248,0.35);
+      padding: 8px 14px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="stage">
+      <canvas id="cv" width="1080" height="1920"></canvas>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div class="btn-row">
+        <button class="btn-play" onclick="startPreview()">▶ មើលសាក</button>
+        <button class="btn-rec" id="recBtn" onclick="recordAndDownload()">⬇️ ទាញយកវីដេអូ 9:16 (30s)</button>
+      </div>
+      <div class="status" id="status">រួចរាល់ — 1080×1920 Full HD (សមសម្រាប់ TikTok / Facebook Reels)</div>
+    </div>
+
+    <div class="panel">
+      <div>
+        <h1>🎬 RM_Store Promo Video Studio (9:16)</h1>
+        <p style="font-size:13px;color:#94a3b8;margin-top:6px">
+          ចុច <b>«ទាញយកវីដេអូ 9:16 (30s)»</b> ដើម្បី Export វីដេអូ Full HD 1080×1920 ដោយស្វ័យប្រវត្តិ រួចបញ្ចូលសំឡេងអានតាមអត្ថបទខាងក្រោមក្នុង CapCut / TikTok!
+        </p>
+      </div>
+
+      <div>
+        <h2>🎙️ អត្ថបទអានសំឡេងខ្មែរ (30 វិនាទី ត្រូវតាមឈុតវីដេអូ)</h2>
+        <div class="script-box" id="voiceScript"><span class="scene-tag">[0:00 – 0:05] ឈុតបើក៖</span>
+«ចង់បាន Source Code ស្អាតៗ ឬអាខោន Gemini Pro 2TB តម្លៃធូរថ្លៃមែនទេ? មកស្គាល់ RM_Store!»
+
+<span class="scene-tag">[0:05 – 0:11] ឈុតផលិតផលល្បីៗ៖</span>
+«នៅ RM_Store មានគ្រប់ទាំងអស់៖ អាខោន Gemini Pro 2TB ១៨ ខែពេញ តែ ១៥ ដុល្លារ, ប្រព័ន្ធ POS ហាងកាហ្វេ Full-Stack, កូដ Telegram Bot និង Website Portfolio ទំនើបៗ!»
+
+<span class="scene-tag">[0:11 – 0:17] ឈុត Live Demo៖</span>
+«ពិសេសបំផុត! គ្រប់ផលិតផលសុទ្ធតែអាចចុចមើល Live Demo សាកល្បងមុនទិញបាន 100%!»
+
+<span class="scene-tag">[0:17 – 0:24] ឈុតបង់ KHQR & ទាញយកភ្លាម៖</span>
+«បង់ប្រាក់ងាយៗតាម Bakong KHQR គ្រប់ធនាគារ! បង់រួចដោះសោទាញយក File ZIP ភ្លាមៗ មានទាំងអត្ថបទបង្រៀនដំឡើងជាភាសាខ្មែរច្បាស់ៗ!»
+
+<span class="scene-tag">[0:24 – 0:30] ឈុតបញ្ចប់៖</span>
+«ចូលមើលឥឡូវនេះនៅ rm-store-xi.vercel.app ឬឆាតសួរ Telegram Bot ២៤ ម៉ោង! Link នៅក្នុង Bio!»</div>
+        <button class="copy-btn" style="margin-top:8px" onclick="copyText('voiceScript', this)">📋 ចម្លងអត្ថបទអានសំឡេង</button>
+      </div>
+
+      <div>
+        <h2>📱 Caption & Hashtags សម្រាប់បង្ហោះ TikTok / Facebook</h2>
+        <div class="script-box" id="captionBox">🚀 RM_Store — ហាងលក់ផលិតផលឌីជីថល និង Source Code ឈានមុខនៅកម្ពុជា!
+
+✅ អាខោន Gemini Pro + Google One 2TB (១៨ ខែពេញ — ត្រឹម $15)
+✅ ប្រព័ន្ធ POS ហាងកាហ្វេ Full-Stack + Bakong KHQR + Barista KDS
+✅ កូដ Python Telegram Bot & Website Portfolio ២ ភាសា
+✅ មើល Live Demo មុនទិញ • បង់ KHQR ទាញយក ZIP ភ្លាមៗ
+✅ មានមគ្គុទ្ទេសក៍បង្រៀនដំឡើងជាភាសាខ្មែរ + ជំនួយ 24/7
+
+🌐 ចូលទិញឥឡូវ៖ https://rm-store-xi.vercel.app
+🤖 ឆាតសួរ 24/7៖ @khmerdigital_store_bot
+
+#RMStore #KhmerDeveloper #SourceCodeCambodia #GeminiProCambodia #BakongKHQR #POSCambodia #WebDeveloperKH #TechCambodia</div>
+        <button class="copy-btn" style="margin-top:8px" onclick="copyText('captionBox', this)">📋 ចម្លង Caption & Hashtags</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cv = document.getElementById('cv');
+    const ctx = cv.getContext('2d');
+    const W = 1080, H = 1920, DURATION = 30;
+    let rafId = null;
+    let startTime = 0;
+
+    function roundRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawBg(t) {
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c1c');
+      g.addColorStop(0.5, '#0f1733');
+      g.addColorStop(1, '#060a16');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+
+      // Animated glow orbs
+      const ox1 = 260 + Math.sin(t * 0.8) * 140;
+      const oy1 = 420 + Math.cos(t * 0.6) * 100;
+      const r1 = ctx.createRadialGradient(ox1, oy1, 20, ox1, oy1, 520);
+      r1.addColorStop(0, 'rgba(79,70,229,0.34)');
+      r1.addColorStop(1, 'rgba(79,70,229,0)');
+      ctx.fillStyle = r1;
+      ctx.fillRect(0, 0, W, H);
+
+      const ox2 = 820 + Math.cos(t * 0.7) * 120;
+      const oy2 = 1480 + Math.sin(t * 0.9) * 110;
+      const r2 = ctx.createRadialGradient(ox2, oy2, 20, ox2, oy2, 500);
+      r2.addColorStop(0, 'rgba(6,182,212,0.28)');
+      r2.addColorStop(1, 'rgba(6,182,212,0)');
+      ctx.fillStyle = r2;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle dot grid
+      ctx.fillStyle = 'rgba(255,255,255,0.04)';
+      for (let x = 40; x < W; x += 60) {
+        for (let y = 40; y < H; y += 60) {
+          ctx.fillRect(x, y, 3, 3);
+        }
+      }
+    }
+
+    function drawRmLogo(cx, cy, size) {
+      const x = cx - size / 2, y = cy - size / 2;
+      const g = ctx.createLinearGradient(x, y, x + size, y + size);
+      g.addColorStop(0, '#1d4ed8');
+      g.addColorStop(0.52, '#4f46e5');
+      g.addColorStop(1, '#06b6d4');
+      roundRect(x, y, size, size, size * 0.25);
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `900 ${Math.round(size * 0.43)}px 'Kantumruy Pro', system-ui, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('RM', cx, cy - size * 0.03);
+
+      const ag = ctx.createLinearGradient(cx - size * 0.25, 0, cx + size * 0.25, 0);
+      ag.addColorStop(0, '#fde047');
+      ag.addColorStop(1, '#38bdf8');
+      roundRect(cx - size * 0.25, cy + size * 0.23, size * 0.5, size * 0.055, 8);
+      ctx.fillStyle = ag;
+      ctx.fill();
+    }
+
+    function drawBadge(text, y) {
+      ctx.font = "700 32px 'Kantumruy Pro', sans-serif";
+      const tw = ctx.measureText(text).width + 72;
+      roundRect((W - tw) / 2, y, tw, 68, 34);
+      ctx.fillStyle = 'rgba(56,189,248,0.16)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(56,189,248,0.5)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.fillStyle = '#bae6fd';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, W / 2, y + 35);
+    }
+
+    function drawFrame(t) {
+      drawBg(t);
+
+      // Top persistent brand bar
+      drawRmLogo(120, 120, 82);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = "800 42px 'Kantumruy Pro', sans-serif";
+      ctx.fillText('RM_Store', 180, 118);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = "600 26px 'Kantumruy Pro', sans-serif";
+      ctx.fillText('rm-store-xi.vercel.app', 180, 158);
+
+      // Scene 1: 0 - 5s (Hook)
+      if (t < 5) {
+        const p = Math.min(1, t / 0.8);
+        const scale = 0.7 + 0.3 * p;
+        ctx.save();
+        ctx.translate(W / 2, 720);
+        ctx.scale(scale, scale);
+        drawRmLogo(0, 0, 280);
+        ctx.restore();
+
+        drawBadge('🇰🇭 ហាងឌីជីថលឈានមុខនៅកម្ពុជា', 940);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = "800 76px 'Kantumruy Pro', sans-serif";
+        ctx.fillText('RM_Store', W / 2, 1110);
+
+        ctx.fillStyle = '#fde047';
+        ctx.font = "700 46px 'Kantumruy Pro', sans-serif";
+        ctx.fillText('Source Code • Gemini Pro 2TB', W / 2, 1220);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = "600 38px 'Kantumruy Pro', sans-serif";
+        ctx.fillText('បង់ KHQR ភ្លាម • ទាញយកភ្លាម ២៤/៧ ⚡', W / 2, 1320);
+      }
+      // Scene 2: 5 - 11s (Hot Products)
+      else if (t < 11) {
+        const lt = t - 5;
+        drawBadge('🔥 ផលិតផលលក់ដាច់បំផុត', 260);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = "800 60px 'Kantumruy Pro', sans-serif";
+        ctx.fillText('មានគ្រប់តម្រូវការ IT', W / 2, 405);
+
+        const cards = [
+          { icon: '✨', name: 'Gemini Pro + 2TB (១៨ ខែ)', price: '$15.00', sub: 'បើកលើ Gmail ផ្ទាល់ខ្លួន • ធានា ១៨ ខែ', col: '#8b5cf6' },
+          { icon: '☕', name: 'Coffee NUCK POS Full-Stack', price: '$49.00', sub: 'React + Node + MySQL + Bakong KHQR', col: '#f59e0b' },
+          { icon: '🤖', name: 'Python Telegram Bot ហាងកាហ្វេ', price: '$9.00', sub: 'កូដ Python v21+ • រត់ Cloud 24/7', col: '#0ea5e9' },
+          { icon: '🌐', name: 'Website Portfolio ២ ភាសា', price: '$15–$25', sub: 'ខ្មែរ/អង់គ្លេស • ស្អាតលើទូរស័ព្ទ & PC', col: '#10b981' },
+        ];
+        cards.forEach((c, i) => {
+          const delay = i * 0.35;
+          const a = Math.max(0, Math.min(1, (lt - delay) * 2.2));
+          const y = 510 + i * 285 + (1 - a) * 60;
+          ctx.save();
+          ctx.globalAlpha = a;
+          roundRect(80, y, W - 160, 235, 34);
+          ctx.fillStyle = 'rgba(20,29,56,0.92)';
+          ctx.fill();
+          ctx.strokeStyle = c.col;
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+
+          ctx.font = '86px sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(c.icon, 125, y + 122);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = "800 40px 'Kantumruy Pro', sans-serif";
+          ctx.fillText(c.name, 250, y + 92);
+
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = "500 28px 'Kantumruy Pro', sans-serif";
+          ctx.fillText(c.sub, 250, y + 150);
+
+          roundRect(W - 290, y + 65, 175, 76, 20);
+          ctx.fillStyle = c.col;
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.font = "800 36px 'Kantumruy Pro', sans-serif";
+          ctx.fillText(c.price, W - 202, y + 106);
+          ctx.restore();
+        });
+      }
+      // Scene 3: 11 - 17s (Live Demo)
+      else if (t < 17) {
+        const lt = t - 11;
+        drawBadge('👀 សាកល្បងមុនទិញ 100%', 260);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = "800 58px 'Kantumruy Pro', sans-serif";
+        ctx.fillText('គ្រប់ផលិតផលមាន Live Demo', W / 2, 410);
+
+        // Phone mockup
+        const bounce = Math.sin(lt * 2.5) * 14;
+        roundRect(150, 520 + bounce, W - 300, 960, 54);
+        ctx.fillStyle = '#111936';
+        ctx.fill();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 6;
+        ctx.stroke();
+
+        roundRect(195, 580 + bounce, W - 390, 120, 26);
+        ctx.fillStyle = '#1d4ed8';
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = "800 40px 'Kantumruy Pro', sans-serif";
+        ctx.fillText('▶ Interactive Live Demo', W / 2, 642 + bounce);
+
+        const feats = [
+          '✅ តេស្ត POS លក់កាហ្វេផ្ទាល់',
+          '✅ តេស្ត Telegram Bot ឆ្លើយតប',
+          '✅ មើលរចនា Website លើទូរស័ព្ទ',
+          '✅ ២ ភាសា ខ្មែរ / English',
+          '✅ ពេញចិត្ត 100% សឹមចុចទិញ!'
+        ];
+        feats.forEach((f, idx) => {
+          roundRect(205, 750 + idx * 126 + bounce, W - 410, 98, 22);
+          ctx.fillStyle = 'rgba(255,255,255,0.06)';
+          ctx.fill();
+          ctx.fillStyle = '#e2e8f0';
+          ctx.textAlign = 'left';
+          ctx.font = "700 34px 'Kantumruy Pro', sans-serif";
+          ctx.fillText(f, 245, 802 + idx * 126 + bounce);
+        });
+      }
+      // Scene 4: 17 - 24s (KHQR + Instant ZIP + Setup Guide)
+      else if (t < 24) {
+        const lt = t - 17;
+        const paid = lt > 3.2;
+        drawBadge('💳 ទូទាត់ឆ្លាតវៃ Bakong KHQR', 260);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = "800 58px 'Kantumruy Pro', sans-serif";
+        ctx.fillText(paid ? 'បង់រួចទាញយក ZIP ភ្លាមៗ!' : 'ស្កេន KHQR ឬ Save រូប QR', W / 2, 410);
+
+        if (!paid) {
+          roundRect(210, 520, W - 420, 820, 40);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          roundRect(210, 520, W - 420, 120, 40);
+          ctx.fillStyle = '#E1232E';
+          ctx.fill();
+          ctx.fillRect(210, 580, W - 420, 60);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = "900 54px system-ui, sans-serif";
+          ctx.fillText('KHQR', W / 2, 585);
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = "800 44px 'Kantumruy Pro', sans-serif";
+          ctx.fillText('RM_Store • $15.00', W / 2, 710);
+
+          // Stylized QR
+          ctx.fillStyle = '#111827';
+          const qx = 340, qy = 780, cell = 40;
+          for (let r = 0; r < 10; r++) {
+            for (let c = 0; c < 10; c++) {
+              if ((r < 3 && c < 3) || (r < 3 && c > 6) || (r > 6 && c < 3) || ((r * 7 + c * 13) % 3 === 0)) {
+                ctx.fillRect(qx + c * cell, qy + r * cell, cell - 6, cell - 6);
+              }
+            }
+          }
+          ctx.fillStyle = '#16a34a';
+          ctx.font = "700 32px 'Kantumruy Pro', sans-serif";
+          ctx.fillText('ABA • Wing • ACLEDA • Bakong', W / 2, 1265);
+        } else {
+          roundRect(120, 540, W - 240, 880, 42);
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
+          ctx.fill();
+          ctx.strokeStyle = '#10b981';
+          ctx.lineWidth = 5;
+          ctx.stroke();
+
+          ctx.font = '130px sans-serif';
+          ctx.fillText('✅', W / 2, 690);
+          ctx.fillStyle = '#34d399';
+          ctx.font = "800 54px 'Kantumruy Pro', sans-serif";
+          ctx.fillText('បង់ប្រាក់ជោគជ័យ!', W / 2, 825);
+
+          roundRect(190, 910, W - 380, 110, 26);
+          ctx.fillStyle = '#2563eb';
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = "800 38px 'Kantumruy Pro', sans-serif";
+          ctx.fillText('⬇️ ទាញយក Source Code ZIP', W / 2, 968);
+
+          roundRect(190, 1060, W - 380, 280, 26);
+          ctx.fillStyle = '#0f172a';
+          ctx.fill();
+          ctx.fillStyle = '#fde047';
+          ctx.font = "700 34px 'Kantumruy Pro', sans-serif";
+          ctx.fillText('📘 មានអត្ថបទបង្រៀនដំឡើងខ្មែរ', W / 2, 1130);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = "600 30px 'Kantumruy Pro', sans-serif";
+          ctx.fillText('1. ពន្លា ZIP បើកក្នុង VS Code', W / 2, 1205);
+          ctx.fillText('2. ដាក់ .env -> npm run dev 🚀', W / 2, 1265);
+        }
+      }
+      // Scene 5: 24 - 30s (CTA Finale)
+      else {
+        drawRmLogo(W / 2, 560, 260);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = "900 84px 'Kantumruy Pro', sans-serif";
+        ctx.fillText('RM_Store', W / 2, 790);
+
+        roundRect(110, 890, W - 220, 130, 32);
+        const cg = ctx.createLinearGradient(110, 890, W - 110, 1020);
+        cg.addColorStop(0, '#2563eb');
+        cg.addColorStop(1, '#06b6d4');
+        ctx.fillStyle = cg;
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = "800 46px 'Kantumruy Pro', sans-serif";
+        ctx.fillText('🌐 rm-store-xi.vercel.app', W / 2, 958);
+
+        roundRect(140, 1070, W - 280, 115, 28);
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(56,189,248,0.5)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.fillStyle = '#bae6fd';
+        ctx.font = "700 38px 'Kantumruy Pro', sans-serif";
+        ctx.fillText('🤖 @khmerdigital_store_bot (24/7)', W / 2, 1130);
+
+        ctx.fillStyle = '#fde047';
+        ctx.font = "800 48px 'Kantumruy Pro', sans-serif";
+        ctx.fillText('👉 ចុច Link ក្នុង Bio ឥឡូវនេះ!', W / 2, 1340);
+      }
+
+      // Bottom progress bar inside video
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(80, H - 90, W - 160, 10);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(80, H - 90, (W - 160) * Math.min(1, t / DURATION), 10);
+    }
+
+    function startPreview() {
+      if (rafId) cancelAnimationFrame(rafId);
+      startTime = performance.now();
+      function loop(now) {
+        const t = ((now - startTime) / 1000) % DURATION;
+        drawFrame(t);
+        document.getElementById('bar').style.width = `${(t / DURATION) * 100}%`;
+        rafId = requestAnimationFrame(loop);
+      }
+      rafId = requestAnimationFrame(loop);
+    }
+
+    async function recordAndDownload() {
+      const btn = document.getElementById('recBtn');
+      const st = document.getElementById('status');
+      btn.disabled = true;
+      if (rafId) cancelAnimationFrame(rafId);
+
+      const stream = cv.captureStream(30);
+      const mime = MediaRecorder.isTypeSupported('video/mp4;codecs=avc1')
+        ? 'video/mp4;codecs=avc1'
+        : MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+        ? 'video/webm;codecs=vp9'
+        : 'video/webm';
+      const ext = mime.includes('mp4') ? 'mp4' : 'webm';
+      const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `RM_Store-Promo-9x16.${ext}`;
+        a.click();
+        URL.revokeObjectURL(url);
+        btn.disabled = false;
+        st.textContent = `✅ ទាញយកវីដេអូ RM_Store-Promo-9x16.${ext} រួចរាល់! អាចបង្ហោះ TikTok / CapCut បានភ្លាម!`;
+        startPreview();
+      };
+
+      recorder.start();
+      st.textContent = '🎬 កំពុងថតវីដេអូ Full HD 1080×1920 (30 វិនាទី)... សូមកុំបិទ Tab នេះ!';
+      const recStart = performance.now();
+
+      function recLoop(now) {
+        const t = (now - recStart) / 1000;
+        if (t >= DURATION) {
+          drawFrame(DURATION - 0.01);
+          document.getElementById('bar').style.width = '100%';
+          recorder.stop();
+          return;
+        }
+        drawFrame(t);
+        document.getElementById('bar').style.width = `${(t / DURATION) * 100}%`;
+        st.textContent = `🎬 កំពុងថតវីដេអូ... ${Math.ceil(DURATION - t)} វិនាទីទៀតចប់`;
+        rafId = requestAnimationFrame(recLoop);
+      }
+      rafId = requestAnimationFrame(recLoop);
+    }
+
+    function copyText(id, btn) {
+      navigator.clipboard?.writeText(document.getElementById(id).innerText);
+      const old = btn.textContent;
+      btn.textContent = '✅ បានចម្លងរួចរាល់!';
+      setTimeout(() => (btn.textContent = old), 2000);
+    }
+
+    document.fonts.ready.then(() => startPreview());
+  </script>
+</body>
+</html>
