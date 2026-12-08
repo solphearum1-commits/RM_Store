@@ -55,11 +55,14 @@
   }
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
     line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 

@@ -18,6 +18,10 @@ export const metadata: Metadata = {
   title: "RM_Store | ហាងលក់ផលិតផលឌីជីថលឈានមុខនៅកម្ពុជា",
   description:
     "ទិញ Source Code, អាខោន Gemini Pro, វគ្គសិក្សាអនឡាញ និងសេវាកម្មបង្កើតវេបសាយ ជាមួយការទូទាត់ KHQR រហ័ស និងសុវត្ថិភាព។",
+  icons: {
+    icon: "/rm-logo.svg",
+    apple: "/rm-logo.svg",
+  },
 };
 
 export default function RootLayout({

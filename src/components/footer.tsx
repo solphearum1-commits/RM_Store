@@ -2,7 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { Sparkles, Send, ShieldCheck } from "lucide-react";
+import { Send, ShieldCheck } from "lucide-react";
+import { RmLogo } from "@/components/rm-logo";
 import { useLang } from "@/context/lang-context";
 
 export function Footer() {
@@ -13,10 +14,12 @@ export function Footer() {
       <div className="container py-12 grid gap-8 md:grid-cols-3 text-sm">
         <div className="space-y-3">
           <div className="flex items-center gap-2.5 font-extrabold text-base">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-md shadow-indigo-500/20">
-              <Sparkles className="h-4 w-4" />
+            <div className="rounded-xl shadow-md shadow-indigo-500/20">
+              <RmLogo className="h-8 w-8" />
             </div>
-            RM_Store
+            <span>
+              RM_<span className="text-primary">Store</span>
+            </span>
           </div>
           <p className="text-muted-foreground leading-relaxed">{t.footerDesc}</p>
         </div>
