@@ -70,6 +70,16 @@ const DEMOS: Record<string, DemoConfig> = {
     accent: "from-violet-600 to-fuchsia-600",
     highlights: ["Gemini 2.5 Pro ពេញសិទ្ធិ", "Google One 2TB (Drive/Photos)", "NotebookLM Plus & Veo", "ធានាពេញ ១៨ ខែ"],
   },
+  "gemini-pro-12-months-google-flow": {
+    title: "Gemini Pro (១២ ខែ) + Google Flow 1,050 ក្រេឌីត",
+    subtitle: "មើលមុខងារ Gemini 2.5 Pro និងកញ្ចប់បង្កើតវីដេអូ AI Google Flow 1,050 Credits",
+    badge: "12M + 1,050 Credits Preview",
+    productSlug: "gemini-pro-12-months-google-flow",
+    price: "$12.00",
+    kind: "gemini",
+    accent: "from-blue-600 via-purple-600 to-pink-600",
+    highlights: ["Gemini Pro ១២ ខែពេញ", "Google Flow 1,050 ក្រេឌីត", "បង្កើតវីដេអូ AI (Veo)", "ធានាពេញ ១២ ខែ"],
+  },
   "gemini-pro-account-1-month": {
     title: "Gemini Pro + Google One 2TB (១ ខែ)",
     subtitle: "មើលមុខងារ AI ទំនើប និងទំហំផ្ទុក Google One 2TB សម្រាប់ Gmail អ្នក",

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070a1a"/>
+      <stop offset="50%" stop-color="#141136"/>
+      <stop offset="100%" stop-color="#081329"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="24%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="84%" cy="80%" r="54%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#glow1)"/>
+  <rect width="800" height="500" fill="url(#glow2)"/>
+
+  <g stroke="#ffffff" stroke-opacity="0.035" stroke-width="1">
+    <path d="M0 80 H800 M0 160 H800 M0 240 H800 M0 320 H800 M0 400 H800"/>
+    <path d="M100 0 V500 M200 0 V500 M300 0 V500 M400 0 V500 M500 0 V500 M600 0 V500 M700 0 V500"/>
+  </g>
+
+  <!-- Left Content -->
+  <g transform="translate(46, 56)">
+    <rect x="0" y="0" width="214" height="32" rx="16" fill="#a855f7" fill-opacity="0.2" stroke="#c084fc" stroke-opacity="0.55"/>
+    <circle cx="18" cy="16" r="5" fill="#fde047"/>
+    <text x="32" y="21" fill="#f3e8ff" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5">12 MONTHS VIP PACK</text>
+
+    <text x="0" y="84" fill="#ffffff" font-family="system-ui, sans-serif" font-size="40" font-weight="900">Gemini Pro</text>
+    <text x="0" y="130" fill="url(#gemGrad)" font-family="system-ui, sans-serif" font-size="35" font-weight="900">+ Google Flow</text>
+
+    <text x="0" y="168" fill="#fde047" font-family="system-ui, sans-serif" font-size="17" font-weight="800">⚡ 1,050 AI Video Credits</text>
+    <text x="0" y="194" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="14">12 Months Warranty • Private Gmail</text>
+
+    <g transform="translate(0, 226)">
+      <rect x="0" y="0" width="146" height="34" rx="10" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="16" y="22" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="13" font-weight="600">✨ Gemini 2.5 Pro</text>
+
+      <rect x="156" y="0" width="152" height="34" rx="10" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="172" y="22" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="13" font-weight="600">🎬 Flow 1050 Cr</text>
+
+      <rect x="0" y="44" width="146" height="34" rx="10" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="16" y="66" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="13" font-weight="600">🎥 Veo AI Video</text>
+
+      <rect x="156" y="44" width="152" height="34" rx="10" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="172" y="66" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="13" font-weight="600">🛡️ ធានា ១២ ខែ</text>
+    </g>
+
+    <g transform="translate(0, 342)">
+      <rect x="0" y="0" width="308" height="44" rx="12" fill="url(#gold)"/>
+      <text x="154" y="27" text-anchor="middle" fill="#1c110a" font-family="system-ui, sans-serif" font-size="15" font-weight="800">12 Months + 1,050 Flow Credits</text>
+    </g>
+  </g>
+
+  <!-- Right Glass Card -->
+  <g transform="translate(406, 48)" filter="url(#shadow)">
+    <rect x="0" y="0" width="348" height="404" rx="24" fill="#111833" stroke="#a855f7" stroke-opacity="0.45" stroke-width="1.5"/>
+
+    <!-- Gemini Sparkle Emblem -->
+    <g transform="translate(174, 96)">
+      <circle cx="0" cy="0" r="54" fill="url(#gemGrad)" fill-opacity="0.18" stroke="url(#gemGrad)" stroke-width="2"/>
+      <path d="M0 -34 Q6 -6 34 0 Q6 6 0 34 Q-6 6 -34 0 Q-6 -6 0 -34 Z" fill="url(#gemGrad)"/>
+    </g>
+
+    <text x="174" y="182" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="22" font-weight="900">12 MONTHS</text>
+    <text x="174" y="206" text-anchor="middle" fill="#c084fc" font-family="system-ui, sans-serif" font-size="13" font-weight="700">GEMINI PRO + GOOGLE FLOW</text>
+
+    <!-- Credits Meter Box -->
+    <g transform="translate(26, 232)">
+      <rect x="0" y="0" width="296" height="82" rx="16" fill="#090e1f" stroke="#ffffff" stroke-opacity="0.09"/>
+      <text x="16" y="28" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">GOOGLE FLOW AI VIDEO CREDITS</text>
+      <text x="16" y="58" fill="#fde047" font-family="system-ui, sans-serif" font-size="26" font-weight="900">1,050 Credits</text>
+      <rect x="206" y="34" width="74" height="28" rx="9" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-opacity="0.5"/>
+      <text x="243" y="52" text-anchor="middle" fill="#34d399" font-family="system-ui, sans-serif" font-size="11" font-weight="800">ACTIVE ✓</text>
+    </g>
+
+    <!-- Bottom Specs -->
+    <g transform="translate(26, 330)">
+      <rect x="0" y="0" width="142" height="48" rx="12" fill="#1e293b"/>
+      <text x="71" y="21" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10" font-weight="700">DURATION</text>
+      <text x="71" y="38" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="800">12 Months</text>
+
+      <rect x="154" y="0" width="142" height="48" rx="12" fill="#1e293b"/>
+      <text x="225" y="21" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10" font-weight="700">DELIVERY</text>
+      <text x="225" y="38" text-anchor="middle" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="13" font-weight="800">5–15 Mins</text>
+    </g>
+  </g>
+</svg>
