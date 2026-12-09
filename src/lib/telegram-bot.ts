@@ -5,7 +5,17 @@ import { formatUsd, formatKhr, CATEGORY_LABELS, PAYMENT_STATUS_LABELS } from "@/
 
 const BOT_TOKEN = () => process.env.TELEGRAM_BOT_TOKEN || "";
 const ADMIN_CHAT_ID = () => process.env.TELEGRAM_ADMIN_CHAT_ID || "";
-const SITE_URL = () => process.env.NEXTAUTH_URL || "http://localhost:3000";
+const SITE_URL = () => {
+  const configured =
+    process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL || "";
+  if (configured && !configured.includes("localhost") && !configured.includes("127.0.0.1")) {
+    return configured.replace(/\/+$/, "");
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  return "https://rm-store-xi.vercel.app";
+};
 
 interface TelegramUpdate {
   update_id: number;
@@ -42,7 +52,11 @@ async function tgCall(method: string, payload: Record<string, unknown>) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
-  return res.json().catch(() => null);
+  const data = await res.json().catch(() => null);
+  if (!res.ok || (data && data.ok === false)) {
+    console.error(`[Telegram Bot] ${method} failed:`, data || res.status);
+  }
+  return data;
 }
 
 async function sendText(
