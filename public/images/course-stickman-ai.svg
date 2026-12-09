@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d1c"/>
+      <stop offset="50%" stop-color="#151b38"/>
+      <stop offset="100%" stop-color="#0b1024"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="25%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="82%" cy="78%" r="52%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#glow1)"/>
+  <rect width="800" height="500" fill="url(#glow2)"/>
+
+  <g stroke="#ffffff" stroke-opacity="0.035" stroke-width="1">
+    <path d="M0 80 H800 M0 160 H800 M0 240 H800 M0 320 H800 M0 400 H800"/>
+    <path d="M100 0 V500 M200 0 V500 M300 0 V500 M400 0 V500 M500 0 V500 M600 0 V500 M700 0 V500"/>
+  </g>
+
+  <!-- Left Content -->
+  <g transform="translate(46, 56)">
+    <rect x="0" y="0" width="246" height="32" rx="16" fill="#f59e0b" fill-opacity="0.18" stroke="#fbbf24" stroke-opacity="0.5"/>
+    <circle cx="18" cy="16" r="5" fill="#fbbf24"/>
+    <text x="32" y="21" fill="#fde68a" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.4">AI VIDEO + ANIMATION</text>
+
+    <text x="0" y="84" fill="#ffffff" font-family="system-ui, sans-serif" font-size="38" font-weight="900">2D Stickman</text>
+    <text x="0" y="130" fill="url(#gold)" font-family="system-ui, sans-serif" font-size="36" font-weight="900">&amp; AI Video Course</text>
+
+    <text x="0" y="168" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="15" font-weight="500">AI Script • AI Voice • CapCut / Premiere</text>
+    <text x="0" y="192" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">Khmer HD Video Lessons + 2D Templates</text>
+
+    <g transform="translate(0, 224)">
+      <rect x="0" y="0" width="146" height="34" rx="10" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="16" y="22" fill="#fde68a" font-family="system-ui, sans-serif" font-size="13" font-weight="600">🤖 AI Script/Voice</text>
+
+      <rect x="156" y="0" width="146" height="34" rx="10" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="172" y="22" fill="#fde68a" font-family="system-ui, sans-serif" font-size="13" font-weight="600">🏃 2D Animation</text>
+
+      <rect x="0" y="44" width="146" height="34" rx="10" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="16" y="66" fill="#fde68a" font-family="system-ui, sans-serif" font-size="13" font-weight="600">✂️ Pro Timeline</text>
+
+      <rect x="156" y="44" width="146" height="34" rx="10" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="172" y="66" fill="#fde68a" font-family="system-ui, sans-serif" font-size="13" font-weight="600">📦 Free Assets</text>
+    </g>
+
+    <g transform="translate(0, 342)">
+      <rect x="0" y="0" width="302" height="44" rx="12" fill="url(#gold)"/>
+      <text x="151" y="27" text-anchor="middle" fill="#1c110a" font-family="system-ui, sans-serif" font-size="15" font-weight="800">HD Course + Stickman Pack</text>
+    </g>
+  </g>
+
+  <!-- Right Stickman + Timeline Mockup -->
+  <g transform="translate(402, 46)" filter="url(#shadow)">
+    <rect x="0" y="0" width="352" height="408" rx="24" fill="#0f172a" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.5"/>
+
+    <!-- Top Editor Header -->
+    <rect x="0" y="0" width="352" height="46" rx="24" fill="#172038"/>
+    <rect x="0" y="24" width="352" height="22" fill="#172038"/>
+    <circle cx="24" cy="23" r="5" fill="#ef4444"/>
+    <circle cx="42" cy="23" r="5" fill="#fbbf24"/>
+    <circle cx="60" cy="23" r="5" fill="#22c55e"/>
+    <text x="188" y="27" text-anchor="middle" fill="#fde68a" font-family="system-ui, sans-serif" font-size="12" font-weight="700">2D STICKMAN STUDIO</text>
+
+    <!-- Stage Preview Box -->
+    <rect x="20" y="62" width="312" height="202" rx="16" fill="#090e1c" stroke="#38bdf8" stroke-opacity="0.3"/>
+    <line x1="36" y1="240" x2="316" y2="240" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="2"/>
+
+    <!-- Stickman Character Illustration -->
+    <g transform="translate(176, 178)" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Legs -->
+      <line x1="0" y1="10" x2="-20" y2="58" stroke="#ffffff" stroke-width="6"/>
+      <line x1="0" y1="10" x2="22" y2="58" stroke="#ffffff" stroke-width="6"/>
+      <!-- Torso -->
+      <line x1="0" y1="10" x2="0" y2="-44" stroke="#ffffff" stroke-width="7"/>
+      <!-- Scarf Accent -->
+      <polygon points="0,-40 -6,-20 0,-12 6,-20" fill="#fbbf24"/>
+      <!-- Waving Arms -->
+      <line x1="0" y1="-34" x2="-34" y2="-16" stroke="#ffffff" stroke-width="6"/>
+      <line x1="0" y1="-34" x2="32" y2="-56" stroke="#ffffff" stroke-width="6"/>
+      <!-- Head -->
+      <circle cx="0" cy="-68" r="22" fill="#0f172a" stroke="#ffffff" stroke-width="5.5"/>
+      <circle cx="-7" cy="-71" r="2.6" fill="#fbbf24"/>
+      <circle cx="7" cy="-71" r="2.6" fill="#fbbf24"/>
+      <path d="M -8 -61 Q 0 -53 8 -61" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+    </g>
+
+    <!-- AI Sparkles -->
+    <text x="64" y="112" font-size="26">💡</text>
+    <text x="262" y="116" font-size="26">✨</text>
+
+    <!-- Timeline Tracks -->
+    <g transform="translate(20, 278)">
+      <rect x="0" y="0" width="312" height="24" rx="7" fill="#3b82f6"/>
+      <text x="12" y="16" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">🎬 2D Stickman Layer</text>
+
+      <rect x="0" y="32" width="276" height="24" rx="7" fill="#a855f7"/>
+      <text x="12" y="48" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">🎙️ AI Voiceover (Khmer)</text>
+
+      <rect x="0" y="64" width="296" height="24" rx="7" fill="#f59e0b"/>
+      <text x="12" y="80" fill="#1c110a" font-family="system-ui, sans-serif" font-size="11" font-weight="800">🔊 Sound FX + Auto Subtitle</text>
+
+      <!-- Playhead -->
+      <line x1="168" y1="-6" x2="168" y2="96" stroke="#ef4444" stroke-width="2.5"/>
+      <circle cx="168" cy="-6" r="4.5" fill="#ef4444"/>
+    </g>
+
+    <text x="176" y="394" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Learn from Zero to Viral Videos • 24/7 Support</text>
+  </g>
+</svg>
