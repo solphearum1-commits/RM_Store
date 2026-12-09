@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2D Stickman Animation & AI Video Editing Course — Video Studio | RM_Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Kantumruy Pro', system-ui, sans-serif;
+      background: #070b14;
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 920px) { .wrap { grid-template-columns: 1fr; } }
+    .stage {
+      background: #0e1526;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 24px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    canvas {
+      width: 100%;
+      max-width: 345px;
+      aspect-ratio: 9 / 16;
+      border-radius: 18px;
+      background: #070b18;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .btn-row { display: flex; gap: 10px; width: 100%; }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 16px;
+      transition: 0.15s;
+    }
+    .btn-play { flex: 1; background: rgba(255,255,255,0.1); color: #fff; }
+    .btn-play:hover { background: rgba(255,255,255,0.18); }
+    .btn-rec {
+      flex: 2;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(245,158,11,0.35);
+    }
+    .btn-rec:disabled { opacity: 0.6; cursor: wait; }
+    .progress {
+      width: 100%;
+      height: 8px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar { height: 100%; width: 0%; background: linear-gradient(90deg, #fbbf24, #38bdf8, #a855f7); }
+    .status { font-size: 12px; color: #94a3b8; text-align: center; }
+    .panel {
+      background: #0e1526;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    h1 { font-size: 22px; color: #fff; }
+    h2 { font-size: 16px; color: #fbbf24; margin-bottom: 8px; }
+    .script-box {
+      background: #070b14;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+    }
+    .scene-tag { color: #38bdf8; font-weight: 700; }
+    .copy-btn {
+      align-self: flex-start;
+      background: rgba(251,191,36,0.15);
+      color: #fde68a;
+      border: 1px solid rgba(251,191,36,0.35);
+      padding: 8px 14px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="stage">
+      <canvas id="cv" width="1080" height="1920"></canvas>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div class="btn-row">
+        <button class="btn-play" onclick="startPreview()">▶ មើលសាក</button>
+        <button class="btn-rec" id="recBtn" onclick="recordAndDownload()">⬇️ ទាញយកវីដេអូ 2D Stickman (30s)</button>
+      </div>
+      <div class="status" id="status">រួចរាល់ — 2D Stickman Animation (1080×1920 Full HD)</div>
+    </div>
+
+    <div class="panel">
+      <div>
+        <h1>🎬 វគ្គបង្រៀនកាត់តវីដេអូជាមួយ AI &amp; 2D Stickman Animation</h1>
+        <p style="font-size:13px;color:#94a3b8;margin-top:6px">
+          វីដេអូគំនូរជីវចល <b>2D Stickman</b> ចលនារស់រវើក Full HD 1080×1920។ ចុច <b>«ទាញយកវីដេអូ 2D Stickman (30s)»</b> ដើម្បី Export យកទៅបង្ហោះ TikTok / Reels / Facebook ឬដាក់បញ្ចូលក្នុងវគ្គសិក្សា!
+        </p>
+      </div>
+
+      <div>
+        <h2>🎙️ អត្ថបទអានសំឡេងខ្មែរ (30 វិនាទី ត្រូវតាមចលនា Stickman)</h2>
+        <div class="script-box" id="voiceScript"><span class="scene-tag">[0:00 – 0:06] ឈុតទី ១ — Stickman បញ្ហា៖</span>
+«ចង់ធ្វើវីដេអូ YouTube ឬ TikTok រកចំណូល តែអត់ហ៊ានបង្ហាញមុខ និងមិនចេះគូររូបមែនទេ?»
+
+<span class="scene-tag">[0:06 – 0:12] ឈុតទី ២ — គំនិត AI + 2D Stickman៖</span>
+«បើចឹងមករៀនវគ្គ "កាត់តវីដេអូជាមួយ AI និង 2D Stickman Animation"! ប្រើតែ AI សរសេរ Script បង្កើតសំឡេង និងធ្វើចលនាតួអង្គ Stickman ស្អាតៗ!»
+
+<span class="scene-tag">[0:12 – 0:18] ឈុតទី ៣ — កាត់តលើ Timeline៖</span>
+«បង្រៀនកាត់តលើ CapCut / Premiere ដាក់ Sound Effect, Background ស្អាតៗ និងអក្សរខ្មែររត់តាមសំឡេង ងាយយល់តាំងពីសូន្យ!»
+
+<span class="scene-tag">[0:18 – 0:24] ឈុតទី ៤ — លទ្ធផល និងចំណូល៖</span>
+«ផលិតវីដេអូបានលឿនជាងមុន ១០ ដង ទាក់ទាញអ្នកមើលរាប់ម៉ឺននាក់ ដោយមិនបាច់ចេញមុខ!»
+
+<span class="scene-tag">[0:24 – 0:30] ឈុតទី ៥ — ចុះឈ្មោះរៀន៖</span>
+«ចុះឈ្មោះរៀនឥឡូវនេះនៅ RM_Store! មានទាំងមេរៀនវីដេអូ HD និង Template 2D Stickman យកទៅប្រើភ្លាមៗ!»</div>
+        <button class="copy-btn" style="margin-top:8px" onclick="copyText('voiceScript', this)">📋 ចម្លងអត្ថបទអានសំឡេង</button>
+      </div>
+
+      <div>
+        <h2>📱 Caption & Hashtags សម្រាប់បង្ហោះ TikTok / Facebook</h2>
+        <div class="script-box" id="captionBox">🎬 ចង់ផលិតវីដេអូ 2D Stickman Animation ល្បីៗដោយមិនបាច់បង្ហាញមុខមែនទេ?
+
+✨ វគ្គបង្រៀន «កាត់តវីដេអូជាមួយ AI & 2D Stickman Animation»
+✅ បង្រៀនប្រើ AI សរសេរអត្ថបទ បង្កើតសំឡេង & រូបភាព
+✅ បង្រៀនបង្កើតចលនាតួអង្គ 2D Stickman រស់រវើក
+✅ បង្រៀនកាត់ត Timeline, Sound Effect & Subtitle ខ្មែរ
+✅ ថែមជូន Template Stickman & Assets យកទៅប្រើភ្លាមៗ!
+
+🌐 ចុះឈ្មោះរៀន៖ https://rm-store-xi.vercel.app
+🤖 ឆាតសួរព័ត៌មាន៖ @khmerdigital_store_bot
+
+#2DStickman #AIVideoEditing #KhmerAnimation #CapCutKH #RMStore #រកចំណូលអនឡាញ</div>
+        <button class="copy-btn" style="margin-top:8px" onclick="copyText('captionBox', this)">📋 ចម្លង Caption & Hashtags</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cv = document.getElementById('cv');
+    const ctx = cv.getContext('2d');
+    const W = 1080, H = 1920, DURATION = 30;
+    let rafId = null;
+    let startTime = 0;
+
+    function roundRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawBg(t) {
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#0a0f1f');
+      g.addColorStop(0.55, '#131d3b');
+      g.addColorStop(1, '#080c18');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+
+      const ox = 540 + Math.sin(t * 0.7) * 200;
+      const oy = 700 + Math.cos(t * 0.5) * 140;
+      const rg = ctx.createRadialGradient(ox, oy, 30, ox, oy, 560);
+      rg.addColorStop(0, 'rgba(245,158,11,0.22)');
+      rg.addColorStop(0.5, 'rgba(56,189,248,0.12)');
+      rg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Sketchbook subtle grid
+      ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+      ctx.lineWidth = 2;
+      for (let x = 0; x < W; x += 90) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 90) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      // Ground line
+      ctx.strokeStyle = 'rgba(251,191,36,0.35)';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(100, 1460);
+      ctx.lineTo(W - 100, 1460);
+      ctx.stroke();
+    }
+
+    function limb(x1, y1, x2, y2, color, width) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+
+    /**
+     * Expressive 2D Stickman character with skeletal angles
+     */
+    function drawStickman(cx, hipY, opts = {}) {
+      const scale = opts.scale || 1;
+      const color = opts.color || '#ffffff';
+      const accent = opts.accent || '#fbbf24';
+      const lw = 16 * scale;
+
+      const bodyH = 145 * scale;
+      const neckY = hipY - bodyH;
+      const headR = 56 * scale;
+      const headY = neckY - headR - 10 * scale;
+
+      const lArmAngle = opts.lArm ?? 0.6;
+      const rArmAngle = opts.rArm ?? -0.6;
+      const lForeAngle = opts.lFore ?? lArmAngle - 0.3;
+      const rForeAngle = opts.rFore ?? rArmAngle + 0.3;
+      const lLegAngle = opts.lLeg ?? 0.3;
+      const rLegAngle = opts.rLeg ?? -0.3;
+
+      const upperArm = 85 * scale;
+      const foreArm = 75 * scale;
+      const thigh = 100 * scale;
+      const shin = 95 * scale;
+
+      // Shadow on floor
+      ctx.fillStyle = 'rgba(0,0,0,0.38)';
+      ctx.beginPath();
+      ctx.ellipse(cx, hipY + 195 * scale, 95 * scale, 18 * scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Legs
+      const lkX = cx + Math.sin(lLegAngle) * thigh;
+      const lkY = hipY + Math.cos(lLegAngle) * thigh;
+      const lfX = lkX + Math.sin(lLegAngle * 0.5) * shin;
+      const lfY = lkY + Math.cos(lLegAngle * 0.5) * shin;
+      limb(cx, hipY, lkX, lkY, color, lw);
+      limb(lkX, lkY, lfX, lfY, color, lw);
+
+      const rkX = cx + Math.sin(rLegAngle) * thigh;
+      const rkY = hipY + Math.cos(rLegAngle) * thigh;
+      const rfX = rkX + Math.sin(rLegAngle * 0.5) * shin;
+      const rfY = rkY + Math.cos(rLegAngle * 0.5) * shin;
+      limb(cx, hipY, rkX, rkY, color, lw);
+      limb(rkX, rkY, rfX, rfY, color, lw);
+
+      // Torso
+      limb(cx, hipY, cx, neckY, color, lw * 1.1);
+
+      //Tie / Scarf accent for personality
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.moveTo(cx, neckY + 12 * scale);
+      ctx.lineTo(cx - 14 * scale, neckY + 62 * scale);
+      ctx.lineTo(cx, neckY + 82 * scale);
+      ctx.lineTo(cx + 14 * scale, neckY + 62 * scale);
+      ctx.closePath();
+      ctx.fill();
+
+      // Arms
+      const shY = neckY + 18 * scale;
+      const leX = cx - Math.cos(lArmAngle) * upperArm;
+      const leY = shY + Math.sin(lArmAngle) * upperArm;
+      const lhX = leX - Math.cos(lForeAngle) * foreArm;
+      const lhY = leY + Math.sin(lForeAngle) * foreArm;
+      limb(cx, shY, leX, leY, color, lw);
+      limb(leX, leY, lhX, lhY, color, lw);
+
+      const reX = cx + Math.cos(rArmAngle) * upperArm;
+      const reY = shY + Math.sin(rArmAngle) * upperArm;
+      const rhX = reX + Math.cos(rForeAngle) * foreArm;
+      const rhY = reY + Math.sin(rForeAngle) * foreArm;
+      limb(cx, shY, reX, reY, color, lw);
+      limb(reX, reY, rhX, rhY, color, lw);
+
+      // Head
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 12 * scale;
+      ctx.beginPath();
+      ctx.arc(cx, headY, headR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Expressive face
+      ctx.fillStyle = accent;
+      const mood = opts.mood || 'happy';
+      if (mood === 'confused') {
+        ctx.beginPath(); ctx.arc(cx - 18 * scale, headY - 8 * scale, 6 * scale, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(cx + 18 * scale, headY - 12 * scale, 8 * scale, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = accent; ctx.lineWidth = 5 * scale;
+        ctx.beginPath(); ctx.moveTo(cx - 16 * scale, headY + 20 * scale); ctx.lineTo(cx + 16 * scale, headY + 14 * scale); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.arc(cx - 18 * scale, headY - 8 * scale, 7 * scale, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(cx + 18 * scale, headY - 8 * scale, 7 * scale, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = accent; ctx.lineWidth = 6 * scale;
+        ctx.beginPath();
+        ctx.arc(cx, headY + 8 * scale, 20 * scale, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+      }
+    }
+
+    function drawTopBadge(text) {
+      ctx.font = "700 30px 'Kantumruy Pro', sans-serif";
+      const tw = ctx.measureText(text).width + 68;
+      roundRect((W - tw) / 2, 95, tw, 64, 32);
+      ctx.fillStyle = 'rgba(251,191,36,0.16)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(251,191,36,0.5)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.fillStyle = '#fde68a';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, W / 2, 128);
+    }
+
+    function drawSubtitleBar(line1, line2) {
+      roundRect(64, 1520, W - 128, 220, 32);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(56,189,248,0.45)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = "800 40px 'Kantumruy Pro', sans-serif";
+      ctx.fillText(line1, W / 2, 1600);
+      if (line2) {
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = "700 34px 'Kantumruy Pro', sans-serif";
+        ctx.fillText(line2, W / 2, 1672);
+      }
+    }
+
+    function drawFrame(t) {
+      drawBg(t);
+
+      // Scene 1: 0 - 6s (Stickman scratching head, wondering how to make videos)
+      if (t < 6) {
+        drawTopBadge('🤔 បញ្ហារបស់អ្នកបង្កើតមាតិកាថ្មី');
+        const walkX = Math.min(540, 200 + t * 140);
+        const step = Math.sin(t * 7);
+        const arrived = t > 2.4;
+
+        drawStickman(walkX, 1200 + (arrived ? 0 : Math.abs(step) * -14), {
+          scale: 1.35,
+          mood: arrived ? 'confused' : 'happy',
+          lLeg: arrived ? 0.18 : step * 0.45,
+          rLeg: arrived ? -0.18 : -step * 0.45,
+          lArm: arrived ? 0.7 : -step * 0.4,
+          rArm: arrived ? -1.1 : step * 0.4,
+          rFore: arrived ? -2.3 + Math.sin(t * 6) * 0.15 : step * 0.3,
+        });
+
+        if (arrived) {
+          const bounce = Math.sin(t * 5) * 14;
+          ctx.font = "900 110px sans-serif";
+          ctx.fillStyle = '#38bdf8';
+          ctx.textAlign = 'center';
+          ctx.fillText('?', walkX + 165, 840 + bounce);
+          ctx.fillStyle = '#fbbf24';
+          ctx.font = "900 80px sans-serif";
+          ctx.fillText('🎥', walkX - 190, 880 - bounce);
+        }
+
+        drawSubtitleBar('ចង់ធ្វើវីដេអូរកចំណូល តែអត់ហ៊ានចេញមុខ?', 'មិនចេះគូររូប និងមិនចេះកាត់តមែនទេ?');
+      }
+      // Scene 2: 6 - 12s (AI + Stickman Idea Lightbulb!)
+      else if (t < 12) {
+        const lt = t - 6;
+        drawTopBadge('💡 ដំណោះស្រាយ៖ AI + 2D STICKMAN');
+
+        // Lightbulb flash above Stickman
+        const pulse = 1 + Math.sin(lt * 8) * 0.08;
+        ctx.save();
+        ctx.translate(540, 560);
+        ctx.scale(pulse, pulse);
+        ctx.font = '150px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('💡', 0, 0);
+        ctx.restore();
+
+        // AI Pills around Stickman
+        const pills = [
+          { txt: '🤖 AI Script', x: 240, y: 740, c: '#38bdf8' },
+          { txt: '🎙️ AI Voice', x: 840, y: 740, c: '#a855f7' },
+          { txt: '✏️ 2D Stickman', x: 540, y: 370, c: '#fbbf24' },
+        ];
+        pills.forEach((p, idx) => {
+          const dy = Math.sin(lt * 3 + idx) * 12;
+          roundRect(p.x - 165, p.y + dy, 330, 76, 22);
+          ctx.fillStyle = 'rgba(15,23,42,0.9)';
+          ctx.fill();
+          ctx.strokeStyle = p.c;
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = "800 34px 'Kantumruy Pro', sans-serif";
+          ctx.textAlign = 'center';
+          ctx.fillText(p.txt, p.x, p.y + 40 + dy);
+        });
+
+        drawStickman(540, 1200, {
+          scale: 1.35,
+          lArm: -0.9 + Math.sin(lt * 6) * 0.2,
+          rArm: -0.9 - Math.sin(lt * 6) * 0.2,
+          lFore: -1.3,
+          rFore: -1.3,
+        });
+
+        drawSubtitleBar('វគ្គបង្រៀន AI + 2D Stickman Animation', 'បង្កើតតួអង្គរស់រវើក និងសំឡេង AI ដោយស្វ័យប្រវត្តិ!');
+      }
+      // Scene 3: 12 - 18s (Video Editing Timeline & Stickman Editing)
+      else if (t < 18) {
+        const lt = t - 12;
+        drawTopBadge('✂️ កាត់តវីដេអូ & Timeline ជាក់ស្តែង');
+
+        // Floating Video Editor Window
+        roundRect(90, 260, W - 180, 560, 34);
+        ctx.fillStyle = '#0f172a';
+        ctx.fill();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = "700 28px 'Kantumruy Pro', sans-serif";
+        ctx.fillText('🎬 CapCut / AI Timeline Editor', 135, 325);
+
+        // Timeline tracks
+        const tracks = [
+          { label: 'Video 2D', color: '#3b82f6', y: 390, w: 680 },
+          { label: 'AI Voice', color: '#a855f7', y: 495, w: 740 },
+          { label: 'Sound FX', color: '#f59e0b', y: 600, w: 560 },
+          { label: 'Subtitle', color: '#10b981', y: 705, w: 710 },
+        ];
+        tracks.forEach((tr, i) => {
+          roundRect(135, tr.y, tr.w, 72, 16);
+          ctx.fillStyle = tr.color;
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = "800 26px 'Kantumruy Pro', sans-serif";
+          ctx.fillText(tr.label, 160, tr.y + 38);
+        });
+
+        // Moving Playhead
+        const phX = 160 + ((lt / 6) * 720);
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(phX, 370);
+        ctx.lineTo(phX, 795);
+        ctx.stroke();
+
+        // Stickman pointing & editing
+        drawStickman(540, 1200, {
+          scale: 1.32,
+          lArm: -0.7,
+          lFore: -1.4 + Math.sin(lt * 9) * 0.25,
+          rArm: -0.6,
+          rFore: -1.3 - Math.sin(lt * 9) * 0.25,
+        });
+
+        drawSubtitleBar('កាត់ត Timeline • Sound FX • អក្សរខ្មែរ', 'បង្រៀនតាំងពីសូន្យរហូតដល់ចេញវីដេអូ 4K/HD!');
+      }
+      // Scene 4: 18 - 24s (Viral Views & Growth)
+      else if (t < 24) {
+        const lt = t - 18;
+        drawTopBadge('📈 លទ្ធផល និងឱកាសរកចំណូល');
+
+        // Big Viral Card
+        roundRect(120, 290, W - 240, 440, 36);
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
+        ctx.fill();
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        const views = Math.floor(15000 + lt * 14000);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#34d399';
+        ctx.font = "900 92px system-ui, sans-serif";
+        ctx.fillText(`${views.toLocaleString()}+`, W / 2, 430);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = "700 38px 'Kantumruy Pro', sans-serif";
+        ctx.fillText('👀 អ្នកមើលវីដេអូ Stickman', W / 2, 535);
+        ctx.fillStyle = '#fde047';
+        ctx.font = "800 36px 'Kantumruy Pro', sans-serif";
+        ctx.fillText('⚡ ផលិតលឿនជាងមុន ១០ ដង!', W / 2, 630);
+
+        // Celebrating Stickman jumping
+        const jump = Math.abs(Math.sin(lt * 5)) * 75;
+        drawStickman(540, 1200 - jump, {
+          scale: 1.35,
+          accent: '#34d399',
+          lArm: -1.1 + Math.sin(lt * 10) * 0.2,
+          rArm: -1.1 - Math.sin(lt * 10) * 0.2,
+          lFore: -1.3,
+          rFore: -1.3,
+          lLeg: 0.35,
+          rLeg: -0.35,
+        });
+
+        drawSubtitleBar('ធ្វើវីដេអូល្បីៗ ដោយមិនបាច់ចេញមុខ!', 'សមសម្រាប់ YouTube, TikTok & Facebook Reels');
+      }
+      // Scene 5: 24 - 30s (CTA Enroll at RM_Store)
+      else {
+        const lt = t - 24;
+        drawTopBadge('🎓 ចុះឈ្មោះរៀនឥឡូវនេះ!');
+
+        roundRect(110, 290, W - 220, 490, 38);
+        const cg = ctx.createLinearGradient(110, 290, W - 110, 780);
+        cg.addColorStop(0, '#1d4ed8');
+        cg.addColorStop(0.55, '#4f46e5');
+        cg.addColorStop(1, '#06b6d4');
+        ctx.fillStyle = cg;
+        ctx.fill();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = "800 50px 'Kantumruy Pro', sans-serif";
+        ctx.fillText('RM_Store Academy', W / 2, 395);
+
+        ctx.fillStyle = '#fde047';
+        ctx.font = "800 42px 'Kantumruy Pro', sans-serif";
+        ctx.fillText('វគ្គ AI + 2D Stickman', W / 2, 485);
+
+        ctx.fillStyle = '#e0f2fe';
+        ctx.font = "600 32px 'Kantumruy Pro', sans-serif";
+        ctx.fillText('✅ មេរៀនវីដេអូ HD + Template 2D', W / 2, 575);
+        ctx.fillText('🌐 rm-store-xi.vercel.app', W / 2, 650);
+        ctx.fillText('🤖 @khmerdigital_store_bot', W / 2, 715);
+
+        // Stickman waving goodbye / welcome
+        drawStickman(540, 1200, {
+          scale: 1.35,
+          lArm: 0.5,
+          rArm: -0.9,
+          rFore: -1.2 + Math.sin(lt * 10) * 0.45,
+        });
+
+        drawSubtitleBar('ចុច Link ក្នុង Bio ដើម្បីចូលរៀន!', 'មានក្រុមសួរនាំ និងជំនួយ ២៤/៧ 🚀');
+      }
+
+      // Bottom progress bar inside video
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(80, H - 80, W - 160, 10);
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillRect(80, H - 80, (W - 160) * Math.min(1, t / DURATION), 10);
+    }
+
+    function startPreview() {
+      if (rafId) cancelAnimationFrame(rafId);
+      startTime = performance.now();
+      function loop(now) {
+        const t = ((now - startTime) / 1000) % DURATION;
+        drawFrame(t);
+        document.getElementById('bar').style.width = `${(t / DURATION) * 100}%`;
+        rafId = requestAnimationFrame(loop);
+      }
+      rafId = requestAnimationFrame(loop);
+    }
+
+    async function recordAndDownload() {
+      const btn = document.getElementById('recBtn');
+      const st = document.getElementById('status');
+      btn.disabled = true;
+      if (rafId) cancelAnimationFrame(rafId);
+
+      const stream = cv.captureStream(30);
+      const mime = MediaRecorder.isTypeSupported('video/mp4;codecs=avc1')
+        ? 'video/mp4;codecs=avc1'
+        : MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+        ? 'video/webm;codecs=vp9'
+        : 'video/webm';
+      const ext = mime.includes('mp4') ? 'mp4' : 'webm';
+      const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `RM_Store-2D-Stickman-Course.${ext}`;
+        a.click();
+        URL.revokeObjectURL(url);
+        btn.disabled = false;
+        st.textContent = `✅ ទាញយកវីដេអូ RM_Store-2D-Stickman-Course.${ext} រួចរាល់!`;
+        startPreview();
+      };
+
+      recorder.start();
+      st.textContent = '🎬 កំពុងថតវីដេអូ 2D Stickman (30 វិនាទី)... សូមកុំបិទ Tab នេះ!';
+      const recStart = performance.now();
+
+      function recLoop(now) {
+        const t = (now - recStart) / 1000;
+        if (t >= DURATION) {
+          drawFrame(DURATION - 0.01);
+          document.getElementById('bar').style.width = '100%';
+          recorder.stop();
+          return;
+        }
+        drawFrame(t);
+        document.getElementById('bar').style.width = `${(t / DURATION) * 100}%`;
+        st.textContent = `🎬 កំពុងថតវីដេអូ 2D Stickman... ${Math.ceil(DURATION - t)} វិនាទីទៀតចប់`;
+        rafId = requestAnimationFrame(recLoop);
+      }
+      rafId = requestAnimationFrame(recLoop);
+    }
+
+    function copyText(id, btn) {
+      navigator.clipboard?.writeText(document.getElementById(id).innerText);
+      const old = btn.textContent;
+      btn.textContent = '✅ បានចម្លងរួចរាល់!';
+      setTimeout(() => (btn.textContent = old), 2000);
+    }
+
+    document.fonts.ready.then(() => startPreview());
+  </script>
+</body>
+</html>
