@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coffee NUCK POS — Interactive Live Demo | RM_Store</title>
+  <title>Coffee POS — Interactive Live Demo | RM_Store</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -137,7 +137,7 @@
 <body>
   <header>
     <div class="brand">
-      ☕ <span>Coffee NUCK POS</span>
+      ☕ <span>Coffee POS</span>
       <span class="badge" id="demoBadge">LIVE DEMO</span>
     </div>
     <div class="controls">
@@ -309,7 +309,7 @@
       if (!cart.length) return alert(lang === 'km' ? 'សូមជ្រើសភេសជ្ជៈជាមុនសិន!' : 'Please add a drink first!');
       const total = cart.reduce((s, i) => s + i.price, 0);
       document.getElementById('receiptBox').innerHTML = `
-        <div style="text-align:center;font-weight:bold;font-size:14px">COFFEE NUCK POS</div>
+        <div style="text-align:center;font-weight:bold;font-size:14px">COFFEE POS</div>
         <div style="text-align:center;margin-bottom:8px">80mm Thermal Receipt Preview</div>
         <hr style="border:none;border-top:1px dashed #999;margin:6px 0"/>
         ${cart.map(i => `<div style="display:flex;justify-content:space-between"><span>1x ${i.name}</span><span>$${i.price.toFixed(2)}</span></div><div style="font-size:10px;color:#555;margin-bottom:4px">  ${i.meta}</div>`).join('')}

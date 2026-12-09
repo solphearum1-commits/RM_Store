@@ -451,7 +451,7 @@ export default function DynamicProductDemoPage() {
                 url: "/demos/sovann-portfolio",
               },
               {
-                name: "Coffee NUCK POS Live Demo",
+                name: "Coffee POS Live Demo",
                 desc: "ប្រព័ន្ធ Web App អាជីវកម្មពេញលេញ",
                 url: "/demos/coffee-pos-demo.html",
               },

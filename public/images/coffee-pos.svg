@@ -46,7 +46,7 @@
     <text x="32" y="21" fill="#fde68a" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5">FULL-STACK COFFEE POS</text>
 
     <!-- Title -->
-    <text x="0" y="84" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="900">Coffee NUCK</text>
+    <text x="0" y="84" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="900">Coffee Shop</text>
     <text x="0" y="130" fill="url(#gold)" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="900">POS System</text>
 
     <!-- Subtitle -->
