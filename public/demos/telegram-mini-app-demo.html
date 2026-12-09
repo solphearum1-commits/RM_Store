@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Telegram Mini App Shop — Live Demo | RM_Store</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #141e33;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #229ed9;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Kantumruy Pro', system-ui, sans-serif;
+      background: radial-gradient(circle at top, #152445, #060a14 75%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 680px;
+      max-height: 92vh;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .tg-bar {
+      background: #11192c;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .tg-title { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .pill-btn {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .content { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .banner {
+      background: linear-gradient(135deg, #1d4ed8, #4f46e5, #06b6d4);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .banner h1 { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+    .banner p { font-size: 12px; color: #e0f2fe; }
+    .search {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+    .cats { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .cat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .cat.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .icon { font-size: 36px; text-align: center; padding: 8px 0; background: rgba(255,255,255,0.03); border-radius: 12px; }
+    .p-name { font-size: 13px; font-weight: 700; line-height: 1.35; }
+    .p-price { font-size: 14px; font-weight: 800; color: var(--accent); }
+    .add-btn {
+      margin-top: auto;
+      background: rgba(34, 158, 217, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e0f2fe;
+      padding: 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .add-btn:hover { background: var(--primary); color: #fff; }
+    .main-btn-bar {
+      background: #11192c;
+      border-top: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+    .main-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #229ed9, #2563eb);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 390px; background: #141e33; border: 1px solid rgba(56,189,248,0.35);
+      border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .cart-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; background: rgba(255,255,255,0.04); padding: 8px 10px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="tg-bar">
+      <div class="tg-title">📱 <span id="appTitle">RM Mini Shop</span></div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="pill-btn" onclick="toggleLang()" id="langBtn">ខ្មែរ / EN</button>
+        <span class="pill-btn" style="background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.4);color:#6ee7b7">LIVE DEMO</span>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="banner">
+        <h1 id="banTitle">ហាងលក់ទំនិញក្នុង Telegram 24/7</h1>
+        <p id="banSub">បើកផ្ទាល់ក្នុង Telegram • រហ័ស • ទូទាត់ KHQR ភ្លាមៗ</p>
+      </div>
+
+      <input class="search" id="searchBox" oninput="renderProducts()" placeholder="🔍 ស្វែងរកទំនិញ..." />
+
+      <div class="cats" id="catBar"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <div class="main-btn-bar">
+      <button class="main-btn" onclick="openCheckout()" id="checkoutBtn">
+        🛒 មើលកន្ត្រក (0) — $0.00
+      </button>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="checkoutModal">
+    <div class="modal">
+      <h3 style="font-size:16px;color:#38bdf8" id="modalTitle">💳 បញ្ជាក់ការបញ្ជាទិញ (Mini App)</h3>
+      <div id="cartList" style="display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto"></div>
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:15px;border-top:1px dashed rgba(255,255,255,0.15);padding-top:10px">
+        <span>សរុប (Total)</span>
+        <span id="modalTotal" style="color:#fbbf24">$0.00</span>
+      </div>
+      <div style="background:#fff;color:#111;border-radius:12px;padding:10px;text-align:center;font-size:12px;font-weight:700">
+        🟥 Bakong KHQR Ready • ផ្ញើទិន្នន័យទៅ Bot ស្វ័យប្រវត្តិ
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="pill-btn" style="flex:1;padding:10px" onclick="closeCheckout()">បិទ</button>
+        <button class="main-btn" style="flex:2;padding:10px" onclick="submitMiniOrder()">✅ ផ្ញើ Order ទៅ Bot</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+
+    let lang = 'km';
+    let activeCat = 'All';
+    const PRODUCTS = [
+      { id: 1, nameKm: 'កាសប៊្លូធូស Pro', nameEn: 'Wireless Earbuds Pro', cat: 'Tech', price: 29.0, icon: '🎧' },
+      { id: 2, nameKm: 'នាឡិកាឆ្លាតវៃ', nameEn: 'Smart Watch S9', cat: 'Tech', price: 45.0, icon: '⌚' },
+      { id: 3, nameKm: 'កាហ្វេទឹកដោះគោ', nameEn: 'Iced Latte', cat: 'Drink', price: 2.5, icon: '☕' },
+      { id: 4, nameKm: 'តែបៃតងម៉ាត់ឆា', nameEn: 'Matcha Latte', cat: 'Drink', price: 3.0, icon: '🍵' },
+      { id: 5, nameKm: 'ក្តារចុច Mechanical', nameEn: 'Mechanical Keyboard', cat: 'Gear', price: 55.0, icon: '⌨️' },
+      { id: 6, nameKm: 'កាបូបស្ពាយ Laptop', nameEn: 'Laptop Backpack', cat: 'Gear', price: 24.0, icon: '🎒' },
+    ];
+    let cart = [];
+
+    function renderCats() {
+      const cats = ['All', 'Tech', 'Drink', 'Gear'];
+      document.getElementById('catBar').innerHTML = cats.map(c =>
+        `<button class="cat ${activeCat === c ? 'active' : ''}" onclick="activeCat='${c}';renderCats();renderProducts()">${c}</button>`
+      ).join('');
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById('searchBox').value || '').toLowerCase();
+      const list = PRODUCTS.filter(p =>
+        (activeCat === 'All' || p.cat === activeCat) &&
+        (p.nameKm.toLowerCase().includes(q) || p.nameEn.toLowerCase().includes(q))
+      );
+      document.getElementById('grid').innerHTML = list.map(p => `
+        <div class="card">
+          <div class="icon">${p.icon}</div>
+          <div class="p-name">${lang === 'km' ? p.nameKm : p.nameEn}</div>
+          <div class="p-price">$${p.price.toFixed(2)}</div>
+          <button class="add-btn" onclick="addToCart(${p.id})">${lang === 'km' ? '+ បន្ថែម' : '+ Add'}</button>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const item = PRODUCTS.find(p => p.id === id);
+      if (!item) return;
+      cart.push(item);
+      tg?.HapticFeedback?.impactOccurred('light');
+      updateBtn();
+    }
+
+    function updateBtn() {
+      const total = cart.reduce((s, i) => s + i.price, 0);
+      document.getElementById('checkoutBtn').textContent =
+        lang === 'km'
+          ? `🛒 មើលកន្ត្រក (${cart.length}) — $${total.toFixed(2)}`
+          : `🛒 View Cart (${cart.length}) — $${total.toFixed(2)}`;
+    }
+
+    function openCheckout() {
+      if (!cart.length) {
+        alert(lang === 'km' ? 'សូមជ្រើសរើសទំនិញជាមុនសិន!' : 'Please add items first!');
+        return;
+      }
+      const total = cart.reduce((s, i) => s + i.price, 0);
+      document.getElementById('cartList').innerHTML = cart.map((c, idx) => `
+        <div class="cart-row">
+          <span>${c.icon} ${lang === 'km' ? c.nameKm : c.nameEn}</span>
+          <span><b>$${c.price.toFixed(2)}</b> <button class="pill-btn" style="padding:2px 6px;margin-left:4px" onclick="cart.splice(${idx},1);openCheckout();updateBtn()">✕</button></span>
+        </div>
+      `).join('');
+      document.getElementById('modalTotal').textContent = `$${total.toFixed(2)} (${Math.round(total * 4100).toLocaleString()} ៛)`;
+      document.getElementById('checkoutModal').classList.add('open');
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkoutModal').classList.remove('open');
+    }
+
+    function submitMiniOrder() {
+      const total = cart.reduce((s, i) => s + i.price, 0);
+      const payload = { items: cart.map(c => c.nameEn), totalUsd: total };
+      if (tg && tg.initData) {
+        tg.sendData(JSON.stringify(payload));
+      } else {
+        alert((lang === 'km' ? '✅ បានផ្ញើ Order ជោគជ័យ!\nសរុប៖ $' : '✅ Order sent to Bot!\nTotal: $') + total.toFixed(2));
+      }
+      cart = [];
+      updateBtn();
+      closeCheckout();
+    }
+
+    function toggleLang() {
+      lang = lang === 'km' ? 'en' : 'km';
+      document.getElementById('banTitle').textContent = lang === 'km' ? 'ហាងលក់ទំនិញក្នុង Telegram 24/7' : 'Telegram In-App Store 24/7';
+      document.getElementById('banSub').textContent = lang === 'km' ? 'បើកផ្ទាល់ក្នុង Telegram • រហ័ស • ទូទាត់ KHQR ភ្លាមៗ' : 'Runs inside Telegram • Fast • Instant KHQR';
+      document.getElementById('searchBox').placeholder = lang === 'km' ? '🔍 ស្វែងរកទំនិញ...' : '🔍 Search products...';
+      renderProducts();
+      updateBtn();
+    }
+
+    renderCats(); renderProducts(); updateBtn();
+  </script>
+</body>
+</html>
