@@ -120,6 +120,15 @@ export default async function ProductDetailPage({
                 </span>
               </>
             )}
+            <span
+              className={`ml-auto inline-flex items-center rounded-lg px-2.5 py-1 text-xs font-bold ${
+                product.stock > 0
+                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                  : "bg-rose-500/15 text-rose-600 dark:text-rose-400"
+              }`}
+            >
+              {product.stock > 0 ? `ស្តុកនៅសល់៖ ${product.stock}` : "អស់ស្តុក"}
+            </span>
           </div>
 
           <div className="space-y-2">

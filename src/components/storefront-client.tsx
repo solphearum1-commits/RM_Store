@@ -316,17 +316,32 @@ export function StorefrontClient({
                           {product.priceUsd <= 0 ? "ទាញយកភ្លាមៗ ដោយមិនបាច់បង់ប្រាក់" : `≈ ${formatKhr(product.priceUsd)}`}
                         </span>
                       </div>
-                      {product.demoUrl && (
-                        <a
-                          href={product.demoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary hover:bg-primary hover:text-white transition-colors shrink-0"
+                      <div className="flex flex-col items-end gap-1.5 shrink-0">
+                        {product.demoUrl && (
+                          <a
+                            href={product.demoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary hover:bg-primary hover:text-white transition-colors"
+                          >
+                            <ExternalLink className="h-3.5 w-3.5" />
+                            {t.tryDemo}
+                          </a>
+                        )}
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-bold ${
+                            product.stock > 0
+                              ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                              : "bg-rose-500/10 text-rose-600 dark:text-rose-400"
+                          }`}
                         >
-                          <ExternalLink className="h-3.5 w-3.5" />
-                          {t.tryDemo}
-                        </a>
-                      )}
+                          {product.stock > 0
+                            ? lang === "km"
+                              ? `ស្តុក៖ ${product.stock}`
+                              : `Stock: ${product.stock}`
+                            : t.outOfStock}
+                        </span>
+                      </div>
                     </div>
 
                     <div className="flex gap-2 pt-1">
