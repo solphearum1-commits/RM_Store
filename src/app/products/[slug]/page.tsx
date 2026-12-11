@@ -32,12 +32,23 @@ export default async function ProductDetailPage({
       demoUrl: true,
       stock: true,
       buildStatus: true,
+      _count: {
+        select: {
+          accountVault: { where: { isUsed: false } },
+        },
+      },
     },
   });
 
   if (!product) {
     notFound();
   }
+
+  const { _count, ...productData } = product;
+  const productWithVault = {
+    ...productData,
+    hasPreloadedAccounts: (_count?.accountVault ?? 0) > 0,
+  };
 
   const statusInfo = getBuildStatusInfo(product.buildStatus, product.category);
 
@@ -121,7 +132,7 @@ export default async function ProductDetailPage({
           </div>
 
           <ProductDetailActions
-            product={product}
+            product={productWithVault}
             demoUrl={product.demoUrl}
             buildStatus={product.buildStatus}
           />

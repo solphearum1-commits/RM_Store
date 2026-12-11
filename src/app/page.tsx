@@ -19,8 +19,18 @@ export default async function HomePage() {
       demoUrl: true,
       stock: true,
       buildStatus: true,
+      _count: {
+        select: {
+          accountVault: { where: { isUsed: false } },
+        },
+      },
     },
   });
 
-  return <StorefrontClient initialProducts={products} />;
+  const formatted = products.map(({ _count, ...p }) => ({
+    ...p,
+    hasPreloadedAccounts: (_count?.accountVault ?? 0) > 0,
+  }));
+
+  return <StorefrontClient initialProducts={formatted} />;
 }

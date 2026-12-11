@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { checkBakongTransactionByMd5 } from "@/lib/bakong";
 import { sendTelegramMessage } from "@/lib/telegram";
+import { assignVaultAccountsInTx } from "@/lib/account-vault";
 
 // Simple in-memory per-order cooldown (3 seconds) to protect Bakong API rate limits
 const lastCheckMap = new Map<string, number>();
@@ -40,8 +41,8 @@ export async function POST(
       );
     }
 
-    const formatUnlockedItems = () =>
-      order.items.map((item) => ({
+    const formatUnlockedItems = (itemsList = order.items) =>
+      itemsList.map((item) => ({
         id: item.id,
         productId: item.product.id,
         title: item.product.title,
@@ -49,6 +50,7 @@ export async function POST(
         deliveryFileName: item.product.deliveryFilePath
           ? item.product.deliveryFileName || "download.zip"
           : null,
+        deliveredAccount: item.deliveredAccount || null,
       }));
 
     if (order.paymentStatus === "APPROVED") {
@@ -125,13 +127,34 @@ export async function POST(
       }
     }
 
-    await prisma.order.update({
-      where: { id: order.id },
-      data: {
-        paymentStatus: "APPROVED",
-        bakongTxHash: result.txHash ?? null,
-        paidAt: new Date(),
-      },
+    const updatedOrder = await prisma.$transaction(async (tx) => {
+      await tx.order.update({
+        where: { id: order.id },
+        data: {
+          paymentStatus: "APPROVED",
+          bakongTxHash: result.txHash ?? null,
+          paidAt: new Date(),
+        },
+      });
+      await assignVaultAccountsInTx(tx, order.id, order.orderCode);
+      return tx.order.findUniqueOrThrow({
+        where: { id: order.id },
+        include: {
+          items: {
+            include: {
+              product: {
+                select: {
+                  id: true,
+                  title: true,
+                  deliveryContent: true,
+                  deliveryFilePath: true,
+                  deliveryFileName: true,
+                },
+              },
+            },
+          },
+        },
+      });
     });
 
     const gmailLine = order.customerGmail
@@ -148,7 +171,7 @@ export async function POST(
       paid: true,
       paymentStatus: "APPROVED",
       message: result.message,
-      items: formatUnlockedItems(),
+      items: formatUnlockedItems(updatedOrder.items),
     });
   } catch (error) {
     console.error("POST /api/orders/[orderCode]/verify-bakong error:", error);

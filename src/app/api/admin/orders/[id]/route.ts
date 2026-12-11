@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 import { updateOrderStatusSchema } from "@/lib/validations";
+import { assignVaultAccountsInTx } from "@/lib/account-vault";
 
 export async function PATCH(
   req: Request,
@@ -24,16 +25,29 @@ export async function PATCH(
       );
     }
 
-    const order = await prisma.order.update({
-      where: { id },
-      data: { paymentStatus: parsed.data.paymentStatus },
-      include: {
-        items: {
-          include: {
-            product: { select: { id: true, title: true } },
+    const order = await prisma.$transaction(async (tx) => {
+      const updated = await tx.order.update({
+        where: { id },
+        data: {
+          paymentStatus: parsed.data.paymentStatus,
+          ...(parsed.data.paymentStatus === "APPROVED"
+            ? { paidAt: new Date() }
+            : {}),
+        },
+      });
+      if (parsed.data.paymentStatus === "APPROVED") {
+        await assignVaultAccountsInTx(tx, updated.id, updated.orderCode);
+      }
+      return tx.order.findUniqueOrThrow({
+        where: { id },
+        include: {
+          items: {
+            include: {
+              product: { select: { id: true, title: true } },
+            },
           },
         },
-      },
+      });
     });
 
     return NextResponse.json({ order });

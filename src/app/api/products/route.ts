@@ -38,11 +38,21 @@ export async function GET(req: Request) {
         buildStatus: true,
         isActive: true,
         createdAt: true,
+        _count: {
+          select: {
+            accountVault: { where: { isUsed: false } },
+          },
+        },
         // deliveryContent is intentionally omitted from public listing
       },
     });
 
-    return NextResponse.json({ products });
+    const formatted = products.map(({ _count, ...p }) => ({
+      ...p,
+      hasPreloadedAccounts: (_count?.accountVault ?? 0) > 0,
+    }));
+
+    return NextResponse.json({ products: formatted });
   } catch (error) {
     console.error("GET /api/products error:", error);
     return NextResponse.json(

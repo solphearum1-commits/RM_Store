@@ -50,6 +50,8 @@ export async function GET(
           id: item.id,
           quantity: item.quantity,
           priceUsd: item.priceUsd,
+          deliveredAccount:
+            order.paymentStatus === "APPROVED" ? item.deliveredAccount : null,
           product: {
             id: item.product.id,
             title: item.product.title,

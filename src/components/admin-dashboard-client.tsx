@@ -135,6 +135,62 @@ export function AdminDashboardClient() {
   const [pwSaving, setPwSaving] = useState(false);
   const [pwError, setPwError] = useState<string | null>(null);
 
+  // Account Vault modal state
+  const [vaultProduct, setVaultProduct] = useState<AdminProduct | null>(null);
+  const [vaultItems, setVaultItems] = useState<
+    { id: string; credentials: string; isUsed: boolean; orderCode: string | null }[]
+  >([]);
+  const [vaultText, setVaultText] = useState("");
+  const [vaultLoading, setVaultLoading] = useState(false);
+  const [vaultSaving, setVaultSaving] = useState(false);
+
+  async function openAccountVault(p: AdminProduct) {
+    setVaultProduct(p);
+    setVaultText("");
+    setVaultLoading(true);
+    try {
+      const res = await fetch(`/api/admin/products/${p.id}/accounts`);
+      const data = await res.json();
+      setVaultItems(data.items || []);
+    } catch {
+      setVaultItems([]);
+    } finally {
+      setVaultLoading(false);
+    }
+  }
+
+  async function handleAddVaultAccounts(e: React.FormEvent) {
+    e.preventDefault();
+    if (!vaultProduct || !vaultText.trim()) return;
+    setVaultSaving(true);
+    try {
+      const res = await fetch(`/api/admin/products/${vaultProduct.id}/accounts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ accountsText: vaultText }),
+      });
+      if (res.ok) {
+        setVaultText("");
+        await openAccountVault(vaultProduct);
+        await loadAll();
+      }
+    } finally {
+      setVaultSaving(false);
+    }
+  }
+
+  async function handleDeleteVaultAccount(accountId: string) {
+    if (!vaultProduct) return;
+    await fetch(
+      `/api/admin/products/${vaultProduct.id}/accounts?accountId=${encodeURIComponent(
+        accountId
+      )}`,
+      { method: "DELETE" }
+    );
+    await openAccountVault(vaultProduct);
+    await loadAll();
+  }
+
   const loadAll = useCallback(async () => {
     setLoading(true);
     try {
@@ -765,6 +821,16 @@ export function AdminDashboardClient() {
                     </td>
                     <td className="px-4 py-3 text-right whitespace-nowrap">
                       <div className="inline-flex gap-1.5">
+                        {p.category === "ACCOUNT" && (
+                          <Button
+                            variant="secondary"
+                            size="sm"
+                            onClick={() => openAccountVault(p)}
+                          >
+                            <KeyRound className="h-3.5 w-3.5 text-primary" />
+                            ស្តុក Gmail
+                          </Button>
+                        )}
                         <Button
                           variant="outline"
                           size="sm"
@@ -1246,6 +1312,116 @@ export function AdminDashboardClient() {
                 </Button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Account Vault Modal (Pre-loaded Gmail Accounts) */}
+      {vaultProduct && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 overflow-y-auto"
+          onClick={() => setVaultProduct(null)}
+        >
+          <div
+            className="w-full max-w-xl rounded-2xl border border-border bg-card p-6 space-y-4 my-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="font-bold text-lg flex items-center gap-2">
+                  <KeyRound className="h-5 w-5 text-primary" />
+                  ស្តុកអាខោន Gmail (Auto-Delivery)
+                </h3>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {vaultProduct.title} — ពេលអតិថិជនបង់ប្រាក់រួច ប្រព័ន្ធនឹងផ្ញើអាខោន ១ ជូនភ្លាមៗដោយស្វ័យប្រវត្តិ!
+                </p>
+              </div>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setVaultProduct(null)}
+              >
+                <X className="h-5 w-5" />
+              </Button>
+            </div>
+
+            <form onSubmit={handleAddVaultAccounts} className="space-y-2.5">
+              <label className="text-xs font-semibold block">
+                បន្ថែមអាខោន Gmail ថ្មី (១ ជួរ = ១ អាខោន)
+              </label>
+              <FieldTextarea
+                rows={4}
+                placeholder="email1@gmail.com | Password123&#10;email2@gmail.com | Password456"
+                value={vaultText}
+                onChange={(e) => setVaultText(e.target.value)}
+              />
+              <div className="flex justify-end">
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="sm"
+                  disabled={vaultSaving || !vaultText.trim()}
+                >
+                  <Plus className="h-4 w-4" />
+                  {vaultSaving ? "កំពុងរក្សាទុក..." : "បន្ថែមចូលស្តុក"}
+                </Button>
+              </div>
+            </form>
+
+            <div className="border-t border-border pt-3 space-y-2 max-h-64 overflow-y-auto">
+              <div className="flex items-center justify-between text-xs font-semibold">
+                <span>
+                  នៅសល់៖{" "}
+                  <strong className="text-emerald-600">
+                    {vaultItems.filter((i) => !i.isUsed).length}
+                  </strong>{" "}
+                  • លក់រួច៖{" "}
+                  <strong className="text-muted-foreground">
+                    {vaultItems.filter((i) => i.isUsed).length}
+                  </strong>
+                </span>
+              </div>
+
+              {vaultLoading ? (
+                <p className="text-xs text-muted-foreground py-4 text-center">
+                  កំពុងទាញយកស្តុក...
+                </p>
+              ) : vaultItems.length === 0 ? (
+                <p className="text-xs text-muted-foreground py-4 text-center">
+                  មិនទាន់មានអាខោនក្នុងស្តុកទេ — បើទទេ ប្រព័ន្ធនឹងសួររក Gmail របស់អតិថិជនជំនួសវិញ។
+                </p>
+              ) : (
+                vaultItems.map((acc) => (
+                  <div
+                    key={acc.id}
+                    className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs ${
+                      acc.isUsed
+                        ? "border-border/50 bg-muted/40 text-muted-foreground"
+                        : "border-emerald-500/30 bg-emerald-500/5"
+                    }`}
+                  >
+                    <span className="font-mono break-all">{acc.credentials}</span>
+                    <div className="flex items-center gap-2 shrink-0">
+                      {acc.isUsed ? (
+                        <Badge tone="amber">លក់រួច ({acc.orderCode})</Badge>
+                      ) : (
+                        <>
+                          <Badge tone="green">នៅសល់</Badge>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteVaultAccount(acc.id)}
+                            className="text-destructive hover:opacity-80"
+                            title="លុប"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
           </div>
         </div>
       )}

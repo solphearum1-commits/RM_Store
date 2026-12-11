@@ -11,6 +11,7 @@ export interface CartProduct {
   category: string;
   imageUrl: string;
   stock: number;
+  hasPreloadedAccounts?: boolean;
 }
 
 export interface CartItem {

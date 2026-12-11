@@ -187,8 +187,16 @@ async function handleOrderLookup(chatId: number | string, rawCode: string) {
   headerLines.push(``, `🔓 <b>ទំនិញត្រូវបានដោះសោរួចរាល់!</b>`);
   await sendText(chatId, headerLines.join("\n"));
 
-  // Send deliveryContent & ZIP files for each item
+  // Send deliveredAccount, deliveryContent & ZIP files for each item
   for (const item of order.items) {
+    if (item.deliveredAccount) {
+      await sendText(
+        chatId,
+        `🔑 <b>គណនី Gmail របស់អ្នក (${escapeHtml(item.product.title)})</b>\n\n<code>${escapeHtml(
+          item.deliveredAccount
+        )}</code>`
+      );
+    }
     if (item.product.deliveryContent) {
       await sendText(
         chatId,

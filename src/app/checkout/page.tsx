@@ -27,6 +27,7 @@ interface UnlockedItem {
   title: string;
   deliveryContent: string | null;
   deliveryFileName: string | null;
+  deliveredAccount?: string | null;
 }
 
 interface CreatedOrderState {
@@ -46,7 +47,9 @@ export default function CheckoutPage() {
   const [customerGmail, setCustomerGmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  const hasAccountItem = items.some((i) => i.product.category === "ACCOUNT");
+  const hasAccountItem = items.some(
+    (i) => i.product.category === "ACCOUNT" && !i.product.hasPreloadedAccounts
+  );
   const [error, setError] = useState<string | null>(null);
   const [createdOrder, setCreatedOrder] = useState<CreatedOrderState | null>(null);
   const [checkingBakong, setCheckingBakong] = useState(false);
@@ -277,6 +280,37 @@ export default function CheckoutPage() {
                     className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 space-y-3"
                   >
                     <p className="font-bold text-sm">{item.title}</p>
+                    {item.deliveredAccount && (
+                      <div className="rounded-xl bg-card border border-emerald-500/40 p-3.5 space-y-2">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                            🔑 គណនី Gmail របស់អ្នក (ប្រើបានភ្លាមៗ)
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              navigator.clipboard?.writeText(item.deliveredAccount || "");
+                              setCopiedId(`acc-${item.id}`);
+                              setTimeout(() => setCopiedId(null), 2000);
+                            }}
+                            className="inline-flex items-center gap-1 text-primary font-semibold hover:underline"
+                          >
+                            {copiedId === `acc-${item.id}` ? (
+                              <>
+                                <Check className="h-3.5 w-3.5" /> បានចម្លង
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="h-3.5 w-3.5" /> ចម្លងគណនី
+                              </>
+                            )}
+                          </button>
+                        </div>
+                        <pre className="whitespace-pre-wrap break-all rounded-lg bg-muted/60 p-2.5 text-xs font-mono text-foreground">
+                          {item.deliveredAccount}
+                        </pre>
+                      </div>
+                    )}
                     {item.deliveryFileName && (
                       <a
                         href={`/api/orders/${encodeURIComponent(

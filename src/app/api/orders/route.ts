@@ -5,6 +5,7 @@ import { createOrderSchema } from "@/lib/validations";
 import { EXCHANGE_RATE_KHR } from "@/lib/utils";
 import { notifyNewOrder } from "@/lib/telegram";
 import { generateDynamicKhqr } from "@/lib/bakong";
+import { assignVaultAccountsInTx } from "@/lib/account-vault";
 
 async function generateOrderCode(): Promise<string> {
   const count = await prisma.order.count();
@@ -119,16 +120,33 @@ export async function POST(req: Request) {
     }
 
     const productMap = new Map(products.map((p) => [p.id, p]));
-    const hasAccountProduct = products.some((p) => p.category === "ACCOUNT");
+    const accountProducts = products.filter((p) => p.category === "ACCOUNT");
     const normalizedGmail = (customerGmail || "").trim().toLowerCase();
 
-    if (hasAccountProduct) {
-      const gmailRegex = /^[a-z0-9._%+-]+@gmail\.com$/i;
-      if (!normalizedGmail || !gmailRegex.test(normalizedGmail)) {
-        return NextResponse.json(
-          { error: "សូមបញ្ចូលអ៊ីមែល Gmail ត្រឹមត្រូវ (ឧ. yourname@gmail.com) សម្រាប់អាខោន Gemini Pro" },
-          { status: 400 }
-        );
+    if (accountProducts.length > 0) {
+      const vaultCounts = await prisma.accountStockItem.groupBy({
+        by: ["productId"],
+        where: {
+          productId: { in: accountProducts.map((p) => p.id) },
+          isUsed: false,
+        },
+        _count: { _all: true },
+      });
+      const vaultMap = new Map(
+        vaultCounts.map((v) => [v.productId, v._count._all])
+      );
+      const needsCustomerGmail = accountProducts.some(
+        (p) => (vaultMap.get(p.id) || 0) === 0
+      );
+
+      if (needsCustomerGmail) {
+        const gmailRegex = /^[a-z0-9._%+-]+@gmail\.com$/i;
+        if (!normalizedGmail || !gmailRegex.test(normalizedGmail)) {
+          return NextResponse.json(
+            { error: "សូមបញ្ចូលអ៊ីមែល Gmail ត្រឹមត្រូវសម្រាប់អាខោន Gemini Pro" },
+            { status: 400 }
+          );
+        }
       }
     }
 
@@ -199,7 +217,7 @@ export async function POST(req: Request) {
         }
       }
 
-      return tx.order.create({
+      const created = await tx.order.create({
         data: {
           orderCode,
           userId: resolvedUserId,
@@ -240,6 +258,31 @@ export async function POST(req: Request) {
           },
         },
       });
+
+      if (isFreeOrder) {
+        await assignVaultAccountsInTx(tx, created.id, created.orderCode);
+        return tx.order.findUniqueOrThrow({
+          where: { id: created.id },
+          include: {
+            items: {
+              include: {
+                product: {
+                  select: {
+                    id: true,
+                    title: true,
+                    slug: true,
+                    category: true,
+                    deliveryContent: true,
+                    deliveryFileName: true,
+                  },
+                },
+              },
+            },
+          },
+        });
+      }
+
+      return created;
     });
 
     // Fire Telegram alert (non-blocking failure)
@@ -278,6 +321,7 @@ export async function POST(req: Request) {
                 title: i.product.title,
                 deliveryContent: i.product.deliveryContent,
                 deliveryFileName: i.product.deliveryFileName,
+                deliveredAccount: i.deliveredAccount,
               })),
             }
           : {}),
