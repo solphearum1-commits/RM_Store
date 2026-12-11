@@ -43,6 +43,11 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/guide" className="hover:text-primary transition-colors">
+                មគ្គុទ្ទេសក៍ដំឡើង &amp; Database
+              </Link>
+            </li>
+            <li>
               <Link href="/dashboard" className="hover:text-primary transition-colors">
                 {t.footerHistory}
               </Link>

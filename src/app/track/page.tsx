@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, Suspense } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Search, Lock, Unlock, Copy, Check, Download, FileArchive } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -206,6 +207,14 @@ function TrackOrderContent() {
                         <pre className="whitespace-pre-wrap break-words text-xs sm:text-[13px] font-sans leading-relaxed text-foreground">
                           {item.product.deliveryContent}
                         </pre>
+                        <div className="pt-2 border-t border-border">
+                          <Link
+                            href="/guide"
+                            className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
+                          >
+                            📖 បើកមគ្គុទ្ទេសក៍ដំឡើង &amp; ភ្ជាប់ Database (មានប៊ូតុង Copy កូដ) →
+                          </Link>
+                        </div>
                       </div>
                     )}
                   </div>
