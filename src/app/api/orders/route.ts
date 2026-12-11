@@ -176,14 +176,17 @@ export async function POST(req: Request) {
     }
 
     totalUsd = Number(totalUsd.toFixed(2));
-    const totalKhr = Math.round(totalUsd * EXCHANGE_RATE_KHR);
+    const isFreeOrder = totalUsd <= 0;
+    const totalKhr = isFreeOrder ? 0 : Math.round(totalUsd * EXCHANGE_RATE_KHR);
     const orderCode = await generateOrderCode();
 
-    // Generate Dynamic Bakong KHQR bound strictly to server-computed totalUsd & orderCode
-    const generatedKhqr = await generateDynamicKhqr({
-      amountUsd: totalUsd,
-      orderCode,
-    });
+    // Generate Dynamic Bakong KHQR only for paid orders (> $0)
+    const generatedKhqr = isFreeOrder
+      ? null
+      : await generateDynamicKhqr({
+          amountUsd: totalUsd,
+          orderCode,
+        });
 
     const order = await prisma.$transaction(async (tx) => {
       for (const item of items) {
@@ -205,8 +208,11 @@ export async function POST(req: Request) {
           customerGmail: normalizedGmail || null,
           totalUsd,
           totalKhr,
-          paymentStatus: "PENDING",
-          receiptImageUrl: (receiptImageUrl || "").trim(),
+          paymentStatus: isFreeOrder ? "APPROVED" : "PENDING",
+          paidAt: isFreeOrder ? new Date() : null,
+          receiptImageUrl: isFreeOrder
+            ? "FREE"
+            : (receiptImageUrl || "").trim(),
           khqrString: generatedKhqr?.khqrString ?? null,
           bakongMd5: generatedKhqr?.md5 ?? null,
           items: {
@@ -221,7 +227,14 @@ export async function POST(req: Request) {
           items: {
             include: {
               product: {
-                select: { id: true, title: true, slug: true, category: true },
+                select: {
+                  id: true,
+                  title: true,
+                  slug: true,
+                  category: true,
+                  deliveryContent: true,
+                  deliveryFileName: true,
+                },
               },
             },
           },
@@ -257,6 +270,17 @@ export async function POST(req: Request) {
           qrImageDataUrl: generatedKhqr?.qrImageDataUrl ?? null,
           expiresAt: generatedKhqr?.expiresAt ?? null,
         },
+        ...(isFreeOrder
+          ? {
+              unlockedItems: order.items.map((i) => ({
+                id: i.id,
+                productId: i.product.id,
+                title: i.product.title,
+                deliveryContent: i.product.deliveryContent,
+                deliveryFileName: i.product.deliveryFileName,
+              })),
+            }
+          : {}),
       },
       { status: 201 }
     );

@@ -56,6 +56,8 @@ export function ProductDetailActions({
           <Zap className="h-5 w-5" />
           {isUnavailable
             ? statusInfo.label
+            : product.priceUsd <= 0
+            ? "ទទួលឥតគិតថ្លៃ (Free)"
             : isService
             ? "កក់សេវាកម្ម (ស្កេន KHQR)"
             : "ទិញភ្លាម (ស្កេន KHQR)"}

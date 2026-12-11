@@ -90,12 +90,25 @@ export default async function ProductDetailPage({
           </h1>
 
           <div className="rounded-xl border border-border bg-card p-4 flex flex-wrap items-baseline gap-4">
-            <span className="text-3xl font-extrabold text-primary">
-              {formatUsd(product.priceUsd)}
-            </span>
-            <span className="text-base font-semibold text-muted-foreground">
-              ≈ {formatKhr(product.priceUsd)}
-            </span>
+            {product.priceUsd <= 0 ? (
+              <>
+                <span className="inline-flex items-center rounded-xl bg-emerald-500/15 px-3 py-1 text-xl font-extrabold text-emerald-600 dark:text-emerald-400">
+                  ឥតគិតថ្លៃ (FREE)
+                </span>
+                <span className="text-sm font-semibold text-muted-foreground">
+                  ទាញយក / ទទួលភ្លាមៗ ដោយមិនបាច់បង់ប្រាក់
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="text-3xl font-extrabold text-primary">
+                  {formatUsd(product.priceUsd)}
+                </span>
+                <span className="text-base font-semibold text-muted-foreground">
+                  ≈ {formatKhr(product.priceUsd)}
+                </span>
+              </>
+            )}
           </div>
 
           <div className="space-y-2">

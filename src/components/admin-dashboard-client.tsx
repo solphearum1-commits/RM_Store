@@ -736,10 +736,16 @@ export function AdminDashboardClient() {
                       <Badge tone="blue">{CATEGORY_LABELS[p.category] || p.category}</Badge>
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap">
-                      <div className="font-bold">{formatUsd(p.priceUsd)}</div>
-                      <div className="text-xs text-muted-foreground">
-                        {formatKhr(p.priceUsd)}
-                      </div>
+                      {p.priceUsd <= 0 ? (
+                        <Badge tone="green">FREE ($0)</Badge>
+                      ) : (
+                        <>
+                          <div className="font-bold">{formatUsd(p.priceUsd)}</div>
+                          <div className="text-xs text-muted-foreground">
+                            {formatKhr(p.priceUsd)}
+                          </div>
+                        </>
+                      )}
                     </td>
                     <td className="px-4 py-3">{p.stock}</td>
                     <td className="px-4 py-3">
@@ -978,12 +984,44 @@ export function AdminDashboardClient() {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="space-y-1">
-                  <label className="text-xs font-semibold">តម្លៃ (USD) *</label>
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="text-xs font-semibold">តម្លៃ (USD) *</label>
+                    <div className="inline-flex rounded-lg border border-border p-0.5 text-[11px]">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setForm({
+                            ...form,
+                            priceUsd:
+                              parseFloat(form.priceUsd) > 0 ? form.priceUsd : "15",
+                          })
+                        }
+                        className={`px-2 py-0.5 rounded-md font-semibold transition ${
+                          parseFloat(form.priceUsd || "0") > 0
+                            ? "bg-primary text-primary-foreground"
+                            : "text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        លក់
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setForm({ ...form, priceUsd: "0" })}
+                        className={`px-2 py-0.5 rounded-md font-semibold transition ${
+                          parseFloat(form.priceUsd || "0") === 0
+                            ? "bg-emerald-600 text-white"
+                            : "text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        Free ($0)
+                      </button>
+                    </div>
+                  </div>
                   <FieldInput
                     type="number"
                     step="0.01"
-                    min="0.1"
+                    min="0"
                     required
                     value={form.priceUsd}
                     onChange={(e) => setForm({ ...form, priceUsd: e.target.value })}

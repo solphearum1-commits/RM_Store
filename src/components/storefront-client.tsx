@@ -297,17 +297,23 @@ export function StorefrontClient({
                     <div className="pt-2.5 border-t border-border/70 flex items-baseline justify-between gap-2">
                       <div>
                         <div className="flex items-center gap-1.5">
-                          <span className="text-lg font-extrabold text-primary">
-                            {formatUsd(product.priceUsd)}
-                          </span>
+                          {product.priceUsd <= 0 ? (
+                            <span className="inline-flex items-center rounded-lg bg-emerald-500/15 px-2.5 py-0.5 text-sm font-extrabold text-emerald-600 dark:text-emerald-400">
+                              ឥតគិតថ្លៃ (FREE)
+                            </span>
+                          ) : (
+                            <span className="text-lg font-extrabold text-primary">
+                              {formatUsd(product.priceUsd)}
+                            </span>
+                          )}
                           {isService && (
                             <Badge tone="amber" className="text-[10px] px-2 py-0">
                               {t.bookingBadge}
                             </Badge>
                           )}
                         </div>
-                        <span className="block text-xs text-muted-foreground">
-                          ≈ {formatKhr(product.priceUsd)}
+                        <span className="block text-xs text-muted-foreground mt-0.5">
+                          {product.priceUsd <= 0 ? "ទាញយកភ្លាមៗ ដោយមិនបាច់បង់ប្រាក់" : `≈ ${formatKhr(product.priceUsd)}`}
                         </span>
                       </div>
                       {product.demoUrl && (
@@ -329,7 +335,9 @@ export function StorefrontClient({
                         size="sm"
                         className={`flex-1 rounded-xl ${
                           !cannotBuy
-                            ? "bg-gradient-to-r from-blue-600 to-indigo-600 hover:opacity-95 shadow-sm shadow-indigo-500/20"
+                            ? product.priceUsd <= 0
+                              ? "bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 shadow-sm shadow-emerald-500/20"
+                              : "bg-gradient-to-r from-blue-600 to-indigo-600 hover:opacity-95 shadow-sm shadow-indigo-500/20"
                             : ""
                         }`}
                         disabled={cannotBuy}
@@ -338,6 +346,8 @@ export function StorefrontClient({
                         <Zap className="h-4 w-4" />
                         {isUnavailable
                           ? statusInfo.label
+                          : product.priceUsd <= 0
+                          ? "ទទួលឥតគិតថ្លៃ (Free)"
                           : isService
                           ? t.bookServiceKhqr
                           : t.buyNowKhqr}

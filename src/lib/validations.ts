@@ -11,7 +11,7 @@ export const createProductSchema = z.object({
   title: z.string().min(2, "សូមបញ្ចូលឈ្មោះផលិតផលយ៉ាងតិច ២ តួអក្សរ"),
   slug: z.string().min(2).optional(),
   description: z.string().min(10, "សូមបញ្ចូលការពិពណ៌នាយ៉ាងតិច ១០ តួអក្សរ"),
-  priceUsd: z.coerce.number().min(0.1, "តម្លៃត្រូវធំជាង 0"),
+  priceUsd: z.coerce.number().min(0, "តម្លៃមិនអាចតូចជាង 0 ទេ"),
   category: productCategorySchema,
   imageUrl: z.string().min(1, "សូមបញ្ចូលតំណរូបភាព"),
   demoUrl: z.string().optional().nullable(),

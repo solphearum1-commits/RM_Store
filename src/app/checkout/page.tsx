@@ -242,6 +242,9 @@ export default function CheckoutPage() {
           paymentStatus: data.order.paymentStatus,
           qrImageDataUrl: data.order.qrImageDataUrl || null,
         });
+        if (Array.isArray(data.unlockedItems)) {
+          setUnlockedItems(data.unlockedItems);
+        }
         clearCart();
       }
     } catch {
@@ -570,7 +573,11 @@ export default function CheckoutPage() {
         >
           <QrCode className="h-5 w-5" />
           {submitting
-            ? "កំពុងបង្កើត KHQR..."
+            ? totalUsd <= 0
+              ? "កំពុងដោះសោ..."
+              : "កំពុងបង្កើត KHQR..."
+            : totalUsd <= 0
+            ? "ទទួលទំនិញឥតគិតថ្លៃ (FREE)"
             : `បង្កើត KHQR បង់ប្រាក់ (${formatUsd(totalUsd)})`}
         </Button>
 

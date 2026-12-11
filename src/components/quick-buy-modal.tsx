@@ -91,6 +91,9 @@ export function QuickBuyModal({
             paymentStatus: data.order.paymentStatus,
             qrImageDataUrl: data.order.qrImageDataUrl || null,
           });
+          if (Array.isArray(data.unlockedItems)) {
+            setUnlockedItems(data.unlockedItems);
+          }
         }
       } catch {
         setError("មានបញ្ហាការតភ្ជាប់ សូមព្យាយាមម្តងទៀត");
